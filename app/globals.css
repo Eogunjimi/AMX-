@@ -146,13 +146,15 @@ section{position:relative;z-index:2}
 }
 .trust-bar{overflow:hidden}
 .trust-grid{
-  display:flex;gap:48px;align-items:center;
+  --trust-gap:48px;
+  display:flex;gap:0;align-items:center;
   width:max-content;
   border:none;border-radius:0;
   overflow:visible;background:transparent;
   animation:trustMove 28s linear infinite;
   will-change:transform;
 }
+.trust-group{display:flex;gap:var(--trust-gap);align-items:center;flex:0 0 auto;padding-right:var(--trust-gap)}
 .trust-bar:hover .trust-grid{animation-play-state:paused}
 .t-logo{
   background:transparent;min-height:64px;
@@ -162,6 +164,9 @@ section{position:relative;z-index:2}
 }
 .t-logo + .t-logo{border-left:none}
 .t-logo:hover{background:transparent}
+.t-logo--brand{width:160px;min-height:64px;padding-inline:0}
+.t-brand{width:150px;height:56px;display:grid;place-items:center}
+.t-brand img{display:block;width:auto;height:auto;max-width:150px;max-height:48px;object-fit:contain}
 .t-logo > div{filter:saturate(.98) contrast(1.02);transition:filter .22s, opacity .22s}
 .t-logo:hover > div{filter:saturate(1) contrast(1.08);opacity:1}
 @keyframes trustMove{
@@ -220,7 +225,7 @@ section{position:relative;z-index:2}
 @media (max-width:640px){
   .trust-head{flex-wrap:wrap;gap:10px}
   .trust-line{display:none}
-  .trust-grid{gap:24px}
+  .trust-grid{--trust-gap:24px}
   .t-logo{border:none}
   .trust-note{font-size:9px}
 }
@@ -1131,8 +1136,8 @@ h1 em,h2 em,h3 em,h4 em,.display em,.statement em,.quick-quote h3 em{
 .form-card .pill{justify-content:center;padding-inline:7px}
 
 /* ============================================================
-   MOBILE MENU
-   Below 960px the desktop nav-links are hidden, which previously
+   MOBILE / TABLET MENU
+   Below 1101px the desktop nav-links are hidden, which previously
    left no way to reach any page. The burger matches .nav-wa
    exactly — same circle, same hairline, same currentColor glyph —
    so the two sit as a matched pair of icon controls.
@@ -1653,3 +1658,26 @@ body.menu-lock{overflow:hidden}
 .home h2,.home .head h2{letter-spacing:-.01em}
 .home .hero--dark .display{letter-spacing:-.012em;font-size:clamp(2.5rem,5.1vw,4.6rem)}
 @media (max-width:1100px){.home .hero--dark .display{font-size:clamp(1.8rem,4.2vw,2.6rem)}}
+
+/* =====================================================================
+   TABLET NAVIGATION
+   The full link row needs roughly 1,050px once the wordmark and quote
+   CTA are included. Collapse it below 1101px so portrait and landscape
+   tablets get the same uncluttered bar as phones. Service pages already
+   had an earlier version of this breakpoint; these rules also align
+   their drawer direction, button display and header height with the
+   homepage instead of leaving a cramped horizontal link row.
+   ===================================================================== */
+@media (max-width:1100px){
+  .nav-links{display:none!important}
+  .nav-cta>.nav-wa{display:none}
+  .nav-burger,
+  .service-page .nav-burger,
+  .service-page header.nav .nav-burger{display:inline-flex!important}
+  .nav-drawer,
+  .service-page .nav-drawer{display:block}
+  .service-page .nav{
+    height:var(--nav-h);min-height:0;padding-bottom:0;
+    flex-wrap:nowrap;
+  }
+}

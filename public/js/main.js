@@ -399,8 +399,9 @@
     });
 
     /* Crossing back to the desktop layout must not leave the page
-       scroll-locked behind an invisible drawer. */
-    var mq = window.matchMedia('(min-width:961px)');
+       scroll-locked behind an invisible drawer. Keep this in step with
+       the 1100px tablet breakpoint in globals.css. */
+    var mq = window.matchMedia('(min-width:1101px)');
     var onWide = function(e){ if (e.matches && menuOpen()) setMenu(false, false); };
     if (mq.addEventListener) mq.addEventListener('change', onWide);
     else if (mq.addListener) mq.addListener(onWide);
