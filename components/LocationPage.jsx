@@ -1,6 +1,7 @@
 import { ServiceChrome } from "@/components/ServiceChrome";
 import { JsonLd } from "@/components/JsonLd";
 import { PreventDefaultForm } from "@/components/PreventDefaultForm";
+import { TrustBar } from "@/components/TrustBar";
 
 export function LocationPage({ location, jsonLd }) {
   return (
@@ -22,99 +23,7 @@ export function LocationPage({ location, jsonLd }) {
             <span><b>5.0 <span className="stars">★★★★★</span></b><br />Facebook Reviews</span>
           </div>
         </div><div className="sp-count"><strong>200+</strong><span>SUCCESSFUL INSTALLATIONS</span></div></div></div></section>
-<section className="trust-bar" aria-label="Trusted certifications & partners">
-    <div className="trust-head">
-      <span className="eyebrow" style={{margin: "0"}}>CERTIFIED &amp; ACCREDITED</span>
-      <span className="trust-line" aria-hidden="true" />
-      <span className="trust-note">BUILT TO SPEC · BACKED BY THE BEST</span>
-    </div>
-        <div className="trust-grid">
-      <div className="t-logo">
-        <div className="t-jinko">
-          <span className="t-shield" aria-hidden="true">
-            <svg width="28" height="34" viewBox="0 0 28 34" fill="none"><path d="M14 0L2 8v10c0 7 5 12 12 16C21 30 26 25 26 18V8L14 0Z" fill="#E31E24" /><path d="M14 3L5 10v8c0 5 3.5 9 9 12 5.5-3 9-7 9-12v-8L14 3Z" fill="white" opacity=".92" /><path d="M14 7L8 11v5c0 3 2 6 6 8 4-2 6-5 6-8v-5L14 7Z" fill="#E31E24" /></svg>
-          </span>
-          <span className="t-wordmark"><b>JINKO</b><i>SOLAR</i></span>
-        </div>
-      </div>
-      <div className="t-logo">
-        <div className="t-longi">
-          <b>LONGi</b>
-          <span>Solar Technology</span>
-          <i aria-hidden="true">✦</i>
-        </div>
-      </div>
-      <div className="t-logo">
-        <div className="t-mcs">
-          <span className="t-oval"><b>MCS</b><i>★★★</i></span>
-          <span className="t-mcs-text"><b>CERTIFIED</b><br />INSTALLER</span>
-        </div>
-      </div>
-      <div className="t-logo">
-        <div className="t-victron">
-          <span className="t-leaf" aria-hidden="true">
-            <svg width="34" height="22" viewBox="0 0 34 22" fill="none"><path d="M2 18C6 8 14 2 26 2c-4 3-7 7-8 12-1 4 1 7 4 8-6 0-12-2-14-4 -3-2-5-6-6-8Z" fill="#2E7D32" /><path d="M22 6c2 1 4 3 5 6" stroke="#81C784" strokeWidth="1.6" strokeLinecap="round" /></svg>
-          </span>
-          <span className="t-victron-wordmark"><b>Victron</b><em>energy</em><small>THE PROFESSIONAL CHOICE</small></span>
-        </div>
-      </div>
-      <div className="t-logo">
-        <div className="t-tesla">
-          <b>TESLA</b>
-          <span>POWERWALL</span>
-          <small>CERTIFIED INSTALLER</small>
-        </div>
-      </div>
-      <div className="t-logo t-logo--accent">
-        <div className="t-niceic">
-          <b>NICEIC</b>
-          <span>APPROVED CONTRACTOR</span>
-        </div>
-      </div>
-      <div className="t-logo" aria-hidden="true">
-        <div className="t-jinko">
-          <span className="t-shield" aria-hidden="true">
-            <svg width="28" height="34" viewBox="0 0 28 34" fill="none"><path d="M14 0L2 8v10c0 7 5 12 12 16C21 30 26 25 26 18V8L14 0Z" fill="#E31E24" /><path d="M14 3L5 10v8c0 5 3.5 9 9 12 5.5-3 9-7 9-12v-8L14 3Z" fill="white" opacity=".92" /><path d="M14 7L8 11v5c0 3 2 6 6 8 4-2 6-5 6-8v-5L14 7Z" fill="#E31E24" /></svg>
-          </span>
-          <span className="t-wordmark"><b>JINKO</b><i>SOLAR</i></span>
-        </div>
-      </div>
-      <div className="t-logo" aria-hidden="true">
-        <div className="t-longi">
-          <b>LONGi</b>
-          <span>Solar Technology</span>
-          <i aria-hidden="true">✦</i>
-        </div>
-      </div>
-      <div className="t-logo" aria-hidden="true">
-        <div className="t-mcs">
-          <span className="t-oval"><b>MCS</b><i>★★★</i></span>
-          <span className="t-mcs-text"><b>CERTIFIED</b><br />INSTALLER</span>
-        </div>
-      </div>
-      <div className="t-logo" aria-hidden="true">
-        <div className="t-victron">
-          <span className="t-leaf" aria-hidden="true">
-            <svg width="34" height="22" viewBox="0 0 34 22" fill="none"><path d="M2 18C6 8 14 2 26 2c-4 3-7 7-8 12-1 4 1 7 4 8-6 0-12-2-14-4 -3-2-5-6-6-8Z" fill="#2E7D32" /><path d="M22 6c2 1 4 3 5 6" stroke="#81C784" strokeWidth="1.6" strokeLinecap="round" /></svg>
-          </span>
-          <span className="t-victron-wordmark"><b>Victron</b><em>energy</em><small>THE PROFESSIONAL CHOICE</small></span>
-        </div>
-      </div>
-      <div className="t-logo" aria-hidden="true">
-        <div className="t-tesla">
-          <b>TESLA</b>
-          <span>POWERWALL</span>
-          <small>CERTIFIED INSTALLER</small>
-        </div>
-      </div>
-      <div className="t-logo t-logo--accent" aria-hidden="true">
-        <div className="t-niceic">
-          <b>NICEIC</b>
-          <span>APPROVED CONTRACTOR</span>
-        </div>
-      </div>
-    </div>
-  </section>
+<TrustBar />
 <div className="sp-layout"><div className="sp-content">
 <section className="sp-intro"><div className="sp-intro-title"><span className="eyebrow">WHY IT MATTERS</span><h2>Reliable solar power for {location.name}</h2></div><img src={location.intro} alt={`Solar installation by Access Solar Energy in ${location.name}`} loading="lazy" /><div className="sp-intro-copy"><p>When you need dependable {location.name} solar installation for your home or business, Access Solar Energy is the local team people call. We design and install complete solar, inverter and battery systems built around Nigeria's real power conditions — frequent outages, voltage fluctuation and real appliance loads — not a one-size-fits-all package.</p><p>Quality to us means more than panels on a roof. It means carefully matched components, clean installation work, and a team that stays reachable long after your system is switched on. That is how we protect {location.name} property owners from grid failures and rising fuel costs for years to come.</p><a className="ghost" href="#service-form">GET YOUR FREE ASSESSMENT →</a><a className="sp-call light" href="tel:+2349056977454">Call +234 905 697 7454</a></div></section>
 
