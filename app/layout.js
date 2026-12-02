@@ -1,7 +1,9 @@
 import Script from "next/script";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 export const metadata = {
+  applicationName: site.name,
   icons: {
     icon: "/img/favicon.png",
   },

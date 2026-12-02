@@ -16,7 +16,6 @@
         setTimeout(function(){
           pre.classList.add('done');
           document.body.classList.add('loaded');
-          setTimeout(function(){ pre.remove(); }, 900);
         }, 180);
       }
     }, 55);
@@ -29,8 +28,21 @@
     es.forEach(function(e){
       if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
     });
-  }, { threshold: .12 });
-  $$('[data-reveal]').forEach(function(el){ io.observe(el); });
+  }, { threshold: .08 });
+  function bindReveals(root){
+    Array.prototype.slice.call((root || document).querySelectorAll('[data-reveal]:not(.in)')).forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0){
+        el.classList.add('in');
+      } else {
+        io.observe(el);
+      }
+    });
+  }
+  bindReveals(document);
+  if (typeof MutationObserver !== 'undefined' && document.body){
+    new MutationObserver(function(){ bindReveals(document); }).observe(document.body, { childList: true, subtree: true });
+  }
 
   /* ---------- counters ---------- */
   function animCount(el){
@@ -400,7 +412,7 @@
 
     /* Crossing back to the desktop layout must not leave the page
        scroll-locked behind an invisible drawer. Keep this in step with
-       the 1100px tablet breakpoint in globals.css. */
+       the 1100px nav collapse breakpoint in globals.css. */
     var mq = window.matchMedia('(min-width:1101px)');
     var onWide = function(e){ if (e.matches && menuOpen()) setMenu(false, false); };
     if (mq.addEventListener) mq.addEventListener('change', onWide);

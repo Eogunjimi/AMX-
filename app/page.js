@@ -2,83 +2,88 @@ import { FullPage } from "@/components/FullPage";
 import { JsonLd } from "@/components/JsonLd";
 import { PreventDefaultForm } from "@/components/PreventDefaultForm";
 import { TrustBar } from "@/components/TrustBar";
+import { localBusinessProvider, site } from "@/lib/site";
 
 export const metadata = {
-  "title": "ACCESS ENERGY — Solar, done properly. | Nigeria's trusted exterior power experts",
-  "description": "Access Energy designs, installs and monitors premium solar + storage for homes and businesses across Nigeria. 4,800 systems since 2014."
+  title: `${site.name} — ${site.coreMessage}`,
+  description: `${site.coreMessage}. ${site.name}, founded by ${site.owner} in Festac Town, Amuwo Odofin, Lagos, designs, installs and supports custom solar, inverter and lithium battery systems across Nigeria.`,
 };
 
 const jsonLd = [
   {
     "@context": "https://schema.org",
+    ...localBusinessProvider,
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
+    mainEntity: [
       {
         "@type": "Question",
-        "name": "How does a solar energy system actually work?",
-        "acceptedAnswer": {
+        name: "How does a solar energy system actually work?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "It's simpler than it sounds! Solar panels installed on your roof absorb sunlight and convert it into clean electricity. Your inverter then changes that electricity into the standard power your home or business uses for appliances. Any extra power produced during the day is stored safely in high-capacity lithium batteries so you have seamless, uninterrupted power through the night or during grid outages."
-        }
+          text: "It's simpler than it sounds! Solar panels installed on your roof absorb sunlight and convert it into clean electricity. Your inverter then changes that electricity into the standard power your home or business uses for appliances. Any extra power produced during the day is stored safely in high-capacity lithium batteries so you have seamless, uninterrupted power through the night or during grid outages.",
+        },
       },
       {
         "@type": "Question",
-        "name": "Can solar power my entire home or business?",
-        "acceptedAnswer": {
+        name: "Can solar power my entire home or business?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "Yes, absolutely! Solar can easily run high-energy appliances like air conditioners, refrigerators, water pumps, televisions, and lighting. Because we design before we install, we carefully assess your property's specific load requirements first. This ensures your system is sized correctly to run everything you need reliably and safely."
-        }
+          text: "Yes, absolutely! Solar can easily run high-energy appliances like air conditioners, refrigerators, water pumps, televisions, and lighting. Because we design before we install, we carefully assess your property's specific load requirements first. This ensures your system is sized correctly to run everything you need reliably and safely.",
+        },
       },
       {
         "@type": "Question",
-        "name": "Do solar panels still work on rainy or cloudy days in Lagos?",
-        "acceptedAnswer": {
+        name: "Do solar panels still work on rainy or cloudy days in Lagos?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "Yes, they do! Solar panels generate power from ambient daylight, not heat. While power generation may be slightly lower on heavy rainy days, your system will still absorb sunlight. Plus, our reliable lithium battery storage stores energy during sunny periods so your lights, fans, and essentials stay powered no matter the weather."
-        }
+          text: "Yes, they do! Solar panels generate power from ambient daylight, not heat. While power generation may be slightly lower on heavy rainy days, your system will still absorb sunlight. Plus, our reliable lithium battery storage stores energy during sunny periods so your lights, fans, and essentials stay powered no matter the weather.",
+        },
       },
       {
         "@type": "Question",
-        "name": "How long will my battery backup last at night or during an outage?",
-        "acceptedAnswer": {
+        name: "How long will my battery backup last at night or during an outage?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "Your backup time depends entirely on your system size, battery capacity, and the appliances you run. During our free consultation, we ask about your desired backup hours and custom-size a lithium battery storage system that comfortably covers your night-time or power-outage needs."
-        }
+          text: "Your backup time depends entirely on your system size, battery capacity, and the appliances you run. During our free consultation, we ask about your desired backup hours and custom-size a lithium battery storage system that comfortably covers your night-time or power-outage needs.",
+        },
       },
       {
         "@type": "Question",
-        "name": "How long does the installation process take?",
-        "acceptedAnswer": {
+        name: "How long does the installation process take?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "Once we've completed your custom energy assessment and finalized your design, the physical installation typically takes 1 to 2 days. Our team works neatly and efficiently to ensure zero disruption to your home or business routine."
-        }
+          text: "Once we've completed your custom energy assessment and finalized your design, the physical installation typically takes 1 to 2 days. Our team works neatly and efficiently to ensure zero disruption to your home or business routine.",
+        },
       },
       {
         "@type": "Question",
-        "name": "Can I start with a smaller backup system and upgrade later?",
-        "acceptedAnswer": {
+        name: "Can I start with a smaller backup system and upgrade later?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "Yes, definitely! We build modular, future-proof systems. If you're working with a specific budget, you can start with a basic Inverter & Lithium Battery setup to replace your generator during grid outages, and we can seamlessly add solar panels or additional batteries as your energy needs expand."
-        }
+          text: "Yes, definitely! We build modular, future-proof systems. If you're working with a specific budget, you can start with a basic Inverter & Lithium Battery setup to replace your generator during grid outages, and we can seamlessly add solar panels or additional batteries as your energy needs expand.",
+        },
       },
       {
         "@type": "Question",
-        "name": "How much money can I really save on generator fuel?",
-        "acceptedAnswer": {
+        name: "How much money can I really save on generator fuel?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "Most of our residential and business clients see a 70% to 90% drop in fuel and generator maintenance costs within the first month. Instead of spending money every day on fuel that disappears, your investment goes into a long-lasting asset that pays for itself over time."
-        }
+          text: "Most of our residential and business clients see a 70% to 90% drop in fuel and generator maintenance costs within the first month. Instead of spending money every day on fuel that disappears, your investment goes into a long-lasting asset that pays for itself over time.",
+        },
       },
       {
         "@type": "Question",
-        "name": "What kind of warranty and after-sales support do you offer?",
-        "acceptedAnswer": {
+        name: "What kind of warranty and after-sales support do you offer?",
+        acceptedAnswer: {
           "@type": "Answer",
-          "text": "We believe in building long-term relationships, not just one-time sales. All our solar panels, smart inverters, and lithium batteries come with valid manufacturer warranties. More importantly, we provide 100% professional installation and dedicated after-sales support whenever you need help, maintenance, or advice."
-        }
-      }
-    ]
-  }
+          text: "We believe in building long-term relationships, not just one-time sales. All our solar panels, smart inverters, and lithium batteries come with valid manufacturer warranties. More importantly, we provide 100% professional installation and dedicated after-sales support whenever you need help, maintenance, or advice.",
+        },
+      },
+    ],
+  },
 ];
 
 export default function IndexPage() {
@@ -87,19 +92,18 @@ export default function IndexPage() {
       {jsonLd.map((data, i) => <JsonLd key={i} data={data} />)}
       <main>
 
-  
   <section className="hero hero--dark">
     <div className="hero-bg" aria-hidden="true"><img src="/img/hero-house.jpg" alt="" /></div>
     <div className="hero-inner">
       <div className="hero-copy">
-        <span className="eyebrow">⚡ BEST SOLAR &amp; INVERTER INSTALLATION IN LAGOS, NIGERIA</span>
+        <span className="eyebrow">⚡ {site.name} · FESTAC TOWN, LAGOS, NIGERIA</span>
         <h1 className="display">
           <span className="line"><span>Custom Solar</span></span>
           <span className="line"><span>&amp; Inverter Systems</span></span>
           <span className="line"><span>for Homes</span></span>
           <span className="line"><span>&amp; Businesses<span className="dot">.</span></span></span>
         </h1>
-        <p className="hero-lead">Tired of high fuel costs and unreliable NEPA power?</p>
+        <p className="hero-lead">{site.coreMessage}.</p>
         <p className="hero-body">We <strong>design and install</strong> solar panels, inverters, and lithium batteries <strong>tailored to your exact energy needs</strong>—so you can <strong>stop wasting money on generators</strong> and enjoy <strong>24/7 reliable electricity</strong>.</p>
         <div className="hero-badges-dark" data-reveal="">
           <div className="badge-dark">
@@ -117,33 +121,30 @@ export default function IndexPage() {
           </div>
         </div>
         <div className="meet-card" data-reveal="">
-          <strong>Meet Alita Chinedu — Founder, Access Solar Energy</strong>
-          <p>Driven by a passion to solve Nigeria's power challenges, Alita leads every installation with precision and customer care. Every system is carefully sized, installed, and tested — ensuring quality power from the first rail to the final switch-on.</p>
+          <strong>Meet {site.owner} — Founder, {site.name}</strong>
+          <p>Driven by a commitment to ensuring every home and business runs on reliable, guaranteed energy, {site.owner} leads every installation with precision and customer care. Every system is carefully sized, installed, and tested — from the first rail to the final switch-on.</p>
         </div>
       </div>
       <div className="hero-person-wrap" data-reveal="">
         <div className="hero-slash" aria-hidden="true" />
-        <img className="hero-person" src="/img/tech-cutout.png" alt="Smiling solar engineer with arms crossed" />
+        <img className="hero-person" src="/img/tech-cutout.png" alt={`${site.owner}, Founder of ${site.name}`} />
       </div>
     </div>
   </section>
 
-  
   <div className="quick-quote" data-reveal="">
     <h3>Request a <em>custom</em> quote</h3>
     <PreventDefaultForm id="quickQuote" redirectTo="/contact#quote">
       <div className="qq-field"><label htmlFor="qqName">NAME</label><input id="qqName" type="text" placeholder="Name" required /></div>
       <div className="qq-field"><label htmlFor="qqPhone">PHONE</label><input id="qqPhone" type="tel" placeholder="Phone" required /></div>
       <div className="qq-field"><label htmlFor="qqEmail">EMAIL</label><input id="qqEmail" type="email" placeholder="Email" required /></div>
-      <div className="qq-field"><label htmlFor="qqHelp">HOW CAN WE HELP?</label><select id="qqHelp"><option>Hybrid Solar + Storage</option><option>Roof-Integrated</option><option>Ground-Mount</option><option>C&amp;I Array</option></select></div>
+      <div className="qq-field"><label htmlFor="qqHelp">HOW CAN WE HELP?</label><select id="qqHelp"><option>Residential Solar and Inverter Installation</option><option>Commercial Solar and Inverter Installation</option><option>Industrial Solar and Inverter Installation</option><option>Repairs and Troubleshooting</option><option>Custom System Design</option><option>Maintenance</option><option>Energy Consultation</option></select></div>
       <button className="pill qq-go" type="submit">Lets Talk Solution</button>
     </PreventDefaultForm>
   </div>
 
-  
   <TrustBar />
 
-  
   <section className="reviews on-dark">
     <div className="sec-head">
       <h2 data-reveal="">Real reviews from<br /><em>real customers</em></h2>
@@ -159,7 +160,7 @@ export default function IndexPage() {
           </div>
           <div className="rev-scroll">
             <div className="rev-body" tabIndex="0" role="group" aria-label="Review by Mrs. A. Bakare — scrollable">
-              <p>"We had been running two generators for years and the noise and the diesel bills were wearing us down. The survey was thorough — they spent a full afternoon measuring what we actually consume instead of guessing from the size of the roof. Installation took three days and the team cleaned up completely every evening before they left. Eleven months on, the generator has not come on once. The app shows exactly what we are producing and storing, and we have honestly forgotten what a bill looks like. My husband now checks the dashboard more often than the football scores."</p>
+              <p>&ldquo;We had been running two generators for years and the noise and the diesel bills were wearing us down. The survey was thorough — they spent a full afternoon measuring what we actually consume instead of guessing from the size of the roof. Installation took three days and the team cleaned up completely every evening before they left. Eleven months on, the generator has not come on once. The app shows exactly what we are producing and storing, and we have honestly forgotten what a bill looks like. My husband now checks the dashboard more often than the football scores.&rdquo;</p>
             </div>
           </div>
           <div className="who">
@@ -175,7 +176,7 @@ export default function IndexPage() {
           </div>
           <div className="rev-scroll">
             <div className="rev-body" tabIndex="0" role="group" aria-label="Review by T. Adeyemi — scrollable">
-              <p>"From first survey to switch-on was nineteen days, which I did not think was possible in Lagos. They gave me a written schedule at the start and hit every single date on it. The crew arrived at seven each morning, worked two full days on the roof, and the scaffolding was gone by Friday afternoon. What impressed me most was the handover. They sat with me for an hour explaining the inverter settings, the battery reserve level, and exactly what happens if the grid drops while the system is mid-charge. No jargon and no rushing."</p>
+              <p>&ldquo;From first survey to switch-on was nineteen days, which I did not think was possible in Lagos. They gave me a written schedule at the start and hit every single date on it. The crew arrived at seven each morning, worked two full days on the roof, and the scaffolding was gone by Friday afternoon. What impressed me most was the handover. They sat with me for an hour explaining the inverter settings, the battery reserve level, and exactly what happens if the grid drops while the system is mid-charge. No jargon and no rushing.&rdquo;</p>
             </div>
           </div>
           <div className="who">
@@ -191,7 +192,7 @@ export default function IndexPage() {
           </div>
           <div className="rev-scroll">
             <div className="rev-body" tabIndex="0" role="group" aria-label="Review by Ops Director — scrollable">
-              <p>"We approached three companies and this was the only one that asked to see twelve months of diesel invoices before putting a number on paper. They built a consumption model, walked us through every assumption in it, and projected an 87% reduction. Nine months into operation we are tracking at 86.4%, close enough that I have stopped checking weekly. The system has ridden out two grid failures during peak warehouse hours without a flicker. For a commercial operation the reporting alone justified the spend — I pull runtime and yield per month straight into the board pack."</p>
+              <p>&ldquo;We approached three companies and this was the only one that asked to see twelve months of diesel invoices before putting a number on paper. They built a consumption model, walked us through every assumption in it, and projected an 87% reduction. Nine months into operation we are tracking at 86.4%, close enough that I have stopped checking weekly. The system has ridden out two grid failures during peak warehouse hours without a flicker. For a commercial operation the reporting alone justified the spend — I pull runtime and yield per month straight into the board pack.&rdquo;</p>
             </div>
           </div>
           <div className="who">
@@ -207,7 +208,7 @@ export default function IndexPage() {
           </div>
           <div className="rev-scroll">
             <div className="rev-body" tabIndex="0" role="group" aria-label="Review by C. Okonkwo — scrollable">
-              <p>"This is the third system they have installed across our extended family, which should tell you most of what you need to know. The ground-mount at Epe was not straightforward. The soil needed different anchoring from what was originally specified, and rather than cut a corner and hope, they came back with a revised foundation design and absorbed the cost themselves. That is rare here, and it is the reason I keep recommending them. They treat every roof and every plot as if it were their own. My brother in Ibadan is next on the list."</p>
+              <p>&ldquo;This is the third system they have installed across our extended family, which should tell you most of what you need to know. The ground-mount at Epe was not straightforward. The soil needed different anchoring from what was originally specified, and rather than cut a corner and hope, they came back with a revised foundation design and absorbed the cost themselves. That is rare here, and it is the reason I keep recommending them. They treat every roof and every plot as if it were their own. My brother in Ibadan is next on the list.&rdquo;</p>
             </div>
           </div>
           <div className="who">
@@ -223,7 +224,7 @@ export default function IndexPage() {
           </div>
           <div className="rev-scroll">
             <div className="rev-body" tabIndex="0" role="group" aria-label="Review by Dr. F. Balogun — scrollable">
-              <p>"The interest-free finance is what made this possible for us. Paying monthly rather than in one large outlay meant we could go ahead nearly two years earlier than we had planned. Their payback model said forty-one months and we are currently running a little ahead of that. The clinic runs on it through the day and the house takes over at night. In three years we have had exactly one panel fault — reported on a Tuesday, replaced under warranty by Thursday, with no argument and no invoice at the end of it."</p>
+              <p>&ldquo;The interest-free finance is what made this possible for us. Paying monthly rather than in one large outlay meant we could go ahead nearly two years earlier than we had planned. Their payback model said forty-one months and we are currently running a little ahead of that. The clinic runs on it through the day and the house takes over at night. In three years we have had exactly one panel fault — reported on a Tuesday, replaced under warranty by Thursday, with no argument and no invoice at the end of it.&rdquo;</p>
             </div>
           </div>
           <div className="who">
@@ -239,7 +240,7 @@ export default function IndexPage() {
           </div>
           <div className="rev-scroll">
             <div className="rev-body" tabIndex="0" role="group" aria-label="Review by S. Mohammed — scrollable">
-              <p>"I was sceptical going in, because I had been burned by an installer in Abuja who effectively disappeared the week after commissioning. This team were different from the very first call. Everything was documented — the load assessment, the cable runs, the commissioning certificate, all of it handed over in a folder. They registered the warranty on my behalf rather than leaving it as my problem to chase. When I rang eight months later about an app login issue, a person picked up and talked me through it in four minutes."</p>
+              <p>&ldquo;I was sceptical going in, because I had been burned by an installer in Abuja who effectively disappeared the week after commissioning. This team were different from the very first call. Everything was documented — the load assessment, the cable runs, the commissioning certificate, all of it handed over in a folder. They registered the warranty on my behalf rather than leaving it as my problem to chase. When I rang eight months later about an app login issue, a person picked up and talked me through it in four minutes.&rdquo;</p>
             </div>
           </div>
           <div className="who">
@@ -258,16 +259,15 @@ export default function IndexPage() {
     </div>
   </section>
 
-  
   <section className="about-teaser">
     <figure className="left" data-reveal="">
-      <div className="house-clip"><img src="/img/team.jpg" alt="The Access Solar Energy installation team" /></div>
-      <figcaption>THE CREW — AMUWO, LAGOS. PASSIONATE SOLAR SPECIALISTS</figcaption>
+      <div className="house-clip"><img src="/img/team.jpg" alt={`The ${site.name} installation team`} /></div>
+      <figcaption>THE CREW — {site.addressUpper}</figcaption>
     </figure>
     <div className="right">
-      <span className="eyebrow" data-reveal="">MEET ACCESS SOLAR ENERGY</span>
-      <h2 data-reveal="">Your local solar partners, bringing <em>comfort</em> home.</h2>
-      <p data-reveal="">Grown from a genuine desire to make everyday life easier for Nigerians, Access Solar Energy started with one goal: to replace generator worries with clean, quiet, and dependable power. Today, we help homeowners and businesses enjoy smooth, 24/7 electricity — guided by technical expertise, honesty, and heart.</p>
+      <span className="eyebrow" data-reveal="">MEET {site.name}</span>
+      <h2 data-reveal="">Your local power partners, bringing <em>comfort</em> home.</h2>
+      <p data-reveal="">Founded by {site.owner} with one clear mission — ensuring every home and business runs on reliable, guaranteed energy — {site.name} replaces generator worries with clean, quiet, and dependable power. Today, we help homeowners and businesses enjoy smooth, 24/7 electricity guided by technical expertise, honesty, and care.</p>
       <p data-reveal="">Every project gets a tailored appliance assessment, a custom design that respects your budget, and a promise of support long after the lights come on.</p>
       <ul className="checks" data-reveal="">
         <li>WE DESIGN BEFORE WE INSTALL</li>
@@ -279,7 +279,6 @@ export default function IndexPage() {
     </div>
   </section>
 
-  
   <div className="marquee dark" aria-hidden="true">
     <div className="marquee-track">
       <span>ROOF-INTEGRATED SOLAR</span><span>HYBRID STORAGE</span><span>GROUND-MOUNT</span><span>C&amp;I ARRAYS</span><span>MAINTENANCE</span><span>MONITORING</span>
@@ -287,56 +286,39 @@ export default function IndexPage() {
     </div>
   </div>
 
-  
-  <div className="sec-head">
-    <h2 data-reveal="">Types of solar panels <em>we install</em></h2>
-    <p className="note" data-reveal="">THE FOUR MOST DEMANDED BY<br />NIGERIAN HOMES &amp; BUSINESSES</p>
-  </div>
-  <section className="values values--panels">
-    <div className="value" data-reveal="">
-      <img className="card-img" src="/img/panel-mono.jpg" alt="Black monocrystalline solar panel with octagonal cells" loading="lazy" width="1000" height="558" />
-      <div className="v-body"><h3>Monocrystalline</h3><p>Up to 22% efficient — the premium pick when roof space is tight.</p></div>
-    </div>
-    <div className="value" data-reveal="">
-      <img className="card-img" src="/img/panel-poly.jpg" alt="Speckled blue polycrystalline solar panel cells" loading="lazy" width="1000" height="558" />
-      <div className="v-body"><h3>Polycrystalline</h3><p>Solid, dependable output at the lowest cost per watt.</p></div>
-    </div>
-    <div className="value" data-reveal="">
-      <img className="card-img" src="/img/panel-halfcut.jpg" alt="Half-cut cell solar panel with split rectangular cells" loading="lazy" width="1000" height="558" />
-      <div className="v-body"><h3>Half-Cut Cell</h3><p>Split cells that shrug off shade and run cooler in the heat.</p></div>
-    </div>
-    <div className="value" data-reveal="">
-      <img className="card-img" src="/img/panel-bifacial.jpg" alt="Bifacial glass solar panel on a ground mount rack" loading="lazy" width="1000" height="558" />
-      <div className="v-body"><h3>Bifacial</h3><p>Harvests light on both faces — ideal for ground mounts and carports.</p></div>
-    </div>
-  </section>
-
-  
   <section className="svc-acc on-dark" data-acc="" data-stage="#accStage">
     <div className="head">
       <h2 data-reveal="">Complete power services, down to every detail.</h2>
-      <p className="note" style={{color: "var(--paper-mute)"}} data-reveal="">(01–05) SELECT A SERVICE</p>
+      <p className="note" style={{color: "var(--paper-mute)"}} data-reveal="">(01–07) SELECT A SERVICE</p>
     </div>
     <div className="grid">
       <div>
         <div className="acc-item">
-          <button className="acc-head"><span className="idx">(01)</span><span className="name">Residential Solar Installation</span><span className="plus">+</span></button>
-          <div className="acc-body"><div className="acc-body-in">Solar built around how your home actually uses power — not a package guessed from your roof size. We measure your appliances, model your daily load, and design a system that carries you through the night without a generator.<a href="/residential-solar-installation">EXPLORE →</a></div></div>
+          <button className="acc-head"><span className="idx">(01)</span><span className="name">Residential Solar and Inverter Installation</span><span className="plus">+</span></button>
+          <div className="acc-body"><div className="acc-body-in">Solar built around how your home actually uses power — not a package guessed from your roof size. We measure your appliances, model your daily load, and design a system that carries you through the night without a generator.<a href="/residential-solar-inverter-installation">EXPLORE →</a></div></div>
         </div>
         <div className="acc-item">
-          <button className="acc-head"><span className="idx">(02)</span><span className="name">Commercial Solar Installation</span><span className="plus">+</span></button>
-          <div className="acc-body"><div className="acc-body-in">Solar that is justified on your diesel invoices, not on optimism. We model twelve months of actual fuel and grid spend, then engineer an array and storage strategy against it — and show you every assumption we used.<a href="/commercial-solar-installation">EXPLORE →</a></div></div>
+          <button className="acc-head"><span className="idx">(02)</span><span className="name">Commercial Solar and Inverter Installation</span><span className="plus">+</span></button>
+          <div className="acc-body"><div className="acc-body-in">Solar that is justified on your diesel invoices, not on optimism. We model twelve months of actual fuel and grid spend, then engineer an array and storage strategy against it — and show you every assumption we used.<a href="/commercial-solar-inverter-installation">EXPLORE →</a></div></div>
         </div>
         <div className="acc-item">
-          <button className="acc-head"><span className="idx">(03)</span><span className="name">Inverter Systems</span><span className="plus">+</span></button>
-          <div className="acc-body"><div className="acc-body-in">The inverter is the part of your system that decides whether the lights flicker. We specify it against surge behaviour and real load, install it with proper protection, and configure it so changeover is something you never notice.<a href="/inverter-systems">EXPLORE →</a></div></div>
+          <button className="acc-head"><span className="idx">(03)</span><span className="name">Industrial Solar and Inverter Installation</span><span className="plus">+</span></button>
+          <div className="acc-body"><div className="acc-body-in">Heavy loads, production lines and three-phase equipment need more than panels on a roof. We engineer industrial solar and inverter systems around your machinery, shift pattern and power quality requirements.<a href="/industrial-solar-inverter-installation">EXPLORE →</a></div></div>
         </div>
         <div className="acc-item">
-          <button className="acc-head"><span className="idx">(04)</span><span className="name">Lithium Battery Storage</span><span className="plus">+</span></button>
-          <div className="acc-body"><div className="acc-body-in">Storage is what turns daytime sunshine into a quiet night. We size lithium banks on the load you need to carry after dark, and use LFP chemistry because it tolerates Nigerian heat and daily deep cycling far better than the alternatives.<a href="/lithium-battery-storage">EXPLORE →</a></div></div>
+          <button className="acc-head"><span className="idx">(04)</span><span className="name">Repairs and Troubleshooting</span><span className="plus">+</span></button>
+          <div className="acc-body"><div className="acc-body-in">System down, batteries flat or inverter beeping? We diagnose solar, inverter and battery faults properly, explain what failed and why, and give you a clear fixed price before any work begins.<a href="/repairs-and-troubleshooting">EXPLORE →</a></div></div>
         </div>
         <div className="acc-item">
-          <button className="acc-head"><span className="idx">(05)</span><span className="name">Energy Consultations</span><span className="plus">+</span></button>
+          <button className="acc-head"><span className="idx">(05)</span><span className="name">Custom System Design</span><span className="plus">+</span></button>
+          <div className="acc-body"><div className="acc-body-in">No generic kits. We turn your appliances, roof and budget into a complete engineered design — panel layout, inverter size, battery bank and protection — before anything is installed.<a href="/custom-system-design">EXPLORE →</a></div></div>
+        </div>
+        <div className="acc-item">
+          <button className="acc-head"><span className="idx">(06)</span><span className="name">Maintenance</span><span className="plus">+</span></button>
+          <div className="acc-body"><div className="acc-body-in">Dust, heat and loose connections quietly reduce output. Our maintenance visits clean, test and tune your system, with a clear performance report so it keeps delivering the power you paid for.<a href="/maintenance">EXPLORE →</a></div></div>
+        </div>
+        <div className="acc-item">
+          <button className="acc-head"><span className="idx">(07)</span><span className="name">Energy Consultation</span><span className="plus">+</span></button>
           <div className="acc-body"><div className="acc-body-in">Before anyone sells you equipment, someone should measure what you need. A consultation gives you an appliance-level load profile, an honest system size, and a costed recommendation — written so you could hand it to any installer.<a href="/energy-consultation">EXPLORE →</a></div></div>
         </div>
         <div className="cta-row">
@@ -347,17 +329,18 @@ export default function IndexPage() {
       <div className="acc-stage" id="accStage">
         <img src="/img/roof-aerial.jpg" alt="All-black residential solar array installed on a Lagos rooftop" className="on" data-cap="3 – 20 kW · TIER-1 MONOCRYSTALLINE · HYBRID, DUAL MPPT" />
         <img src="/img/commercial.jpg" alt="Commercial rooftop solar array on a Nigerian warehouse" data-cap="30 – 500 kW · STRING + OPTIMISERS · ROOF, CARPORT OR GROUND" />
-        <img src="/img/tech.jpg" alt="Engineer commissioning a hybrid solar inverter installation" data-cap="1.5 – 30 kVA · HYBRID OR OFF-GRID · PURE SINE WAVE" />
-        <img src="/img/battery.jpg" alt="Wall-mounted LFP lithium battery bank installed beside a hybrid inverter" data-cap="LFP (LiFePO4) · 5 – 100 kWh · UP TO 90%" />
+        <img src="/img/service-industrial.jpg" alt="Industrial solar array installed on a Nigerian factory roof" data-cap="100 kW – 1 MW · THREE-PHASE · PRODUCTION-READY" />
+        <img src="/img/service-repairs.jpg" alt="Engineer troubleshooting a hybrid inverter and battery system" data-cap="DIAGNOSE · FIXED QUOTE · REPAIR · RETEST" />
+        <img src="/img/service-design.jpg" alt="Engineer reviewing a custom solar system design" data-cap="LOAD AUDIT · ARRAY LAYOUT · BATTERY SIZING · SLD" />
+        <img src="/img/service-maintenance.jpg" alt="Technician cleaning rooftop solar panels" data-cap="CLEAN · TEST · TUNE · REPORT" />
         <img src="/img/team.jpg" alt="Energy consultant carrying out a load assessment with a client" data-cap="HOME OR BUSINESS · APPLIANCE-LEVEL AUDIT · WRITTEN REPORT" />
         <span className="cap">3 – 20 kW · TIER-1 MONOCRYSTALLINE · HYBRID, DUAL MPPT</span>
       </div>
     </div>
   </section>
 
-  
   <div className="sec-head">
-    <h2 data-reveal="">The Access <em>difference</em></h2>
+    <h2 data-reveal="">The AMX Technology <em>difference</em></h2>
     <p className="note" data-reveal="">WHY HOMES &amp; BUSINESSES<br />CHOOSE US</p>
   </div>
   <section className="diff">
@@ -371,11 +354,10 @@ export default function IndexPage() {
     </div>
     <div className="diff-card" data-reveal="">
       <div className="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" strokeWidth="1.5" aria-hidden="true"><path d="M10 1l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V4l8-3z" /><path d="M6.5 10l2.5 2.5L14 7" /></svg></div>
-      <h3>Peace of mind guaranteed</h3><p>Enjoy valid equipment warranties, 100% professional installation, and caring after-sales support that stays with you long after the setup is complete.</p>
+      <h3>Reliable, guaranteed energy</h3><p>Enjoy valid equipment warranties, 100% professional installation, and caring after-sales support that stays with you long after the setup is complete.</p>
     </div>
   </section>
 
-  
   <div className="sec-head">
     <h2 data-reveal="">Recent projects,<br />built to <em>last</em></h2>
     <p className="note" data-reveal="">A SLICE OF THE<br />PORTFOLIO — 2019–2026</p>
@@ -392,7 +374,6 @@ export default function IndexPage() {
     <div className="folio-cta"><a className="ghost magnet" href="/projects" data-reveal="">View All Projects →</a></div>
   </section>
 
-  
   <div className="sec-head">
     <h2 data-reveal="">Our proven <em>process</em></h2>
     <p className="note" data-reveal="">FROM FIRST CONTACT<br />TO RELIABLE POWER</p>
@@ -406,7 +387,6 @@ export default function IndexPage() {
     <div className="proc-step" data-reveal=""><span className="sq">6</span><h3>Aftercare</h3><p>Solid warranties &amp; long-term support</p></div>
   </section>
 
-  
   <section className="finance on-dark">
     <div className="right">
       <h2 data-reveal="">Stop burning cash on fuel. Invest in power that <em>pays you back</em>.</h2>
@@ -417,7 +397,7 @@ export default function IndexPage() {
       </div>
       <div className="fin-row" data-reveal="">
         <div className="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" strokeWidth="1.5" aria-hidden="true"><path d="M2.5 14.5l4.5-4.5 3 3 6.5-6.5M12.5 6.5h4v4" /></svg></div>
-        <div><h3>Flexible “grow-as-you-go” modular designs</h3><p>On a budget? Start with an inverter &amp; lithium battery backup system today, and seamlessly add solar panels whenever you're ready. We design for your future, not just today.</p></div>
+        <div><h3>Flexible &ldquo;grow-as-you-go&rdquo; modular designs</h3><p>On a budget? Start with an inverter &amp; lithium battery backup system today, and seamlessly add solar panels whenever you&apos;re ready. We design for your future, not just today.</p></div>
       </div>
       <div className="fin-row" data-reveal="">
         <div className="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" strokeWidth="1.5" aria-hidden="true"><path d="M10 1l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V4l8-3z" /></svg></div>
@@ -428,17 +408,16 @@ export default function IndexPage() {
     </div>
   </section>
 
-
   <section className="quote-sec on-dark" id="quote">
     <div className="left">
-      <span className="eyebrow" data-reveal="">NIGERIA'S POWER COMPANY</span>
+      <span className="eyebrow" data-reveal="">{site.name}</span>
       <h2 data-reveal="">Ready when <em>you are</em>.</h2>
-      <p data-reveal="">Take the first step toward quiet, uninterrupted power for your home or business. We're here to make switching to solar simple and stress-free.</p>
-      <a className="q-phone" href="tel:+2349056977454" data-reveal="">+234 905 697 7454</a>
+      <p data-reveal="">{site.coreMessage}. Take the first step toward quiet, uninterrupted power for your home or business.</p>
+      <a className="q-phone" href={site.phoneHref} data-reveal="">{site.phone}</a>
       <div className="q-lines" data-reveal="">
         <span>MON–SAT 08:00–18:00 WAT</span>
-        <span>ACCESSSOLARENERGY@GMAIL.COM</span>
-        <span>56 CASCO STREET, AGBOJU, AMUWO, FESTAC, LAGOS, 102314</span>
+        <span><a href={site.emailHref}>{site.email}</a></span>
+        <span>{site.addressUpper}</span>
       </div>
     </div>
     <div className="right" data-reveal="">
@@ -449,8 +428,8 @@ export default function IndexPage() {
             <div className="f-field"><label htmlFor="qName">FULL NAME *</label><input id="qName" name="name" type="text" required autoComplete="name" /><span className="err">REQUIRED</span></div>
             <div className="f-field"><label htmlFor="qPhone">PHONE *</label><input id="qPhone" name="phone" type="tel" required autoComplete="tel" /><span className="err">REQUIRED</span></div>
             <div className="f-field"><label htmlFor="qEmail">EMAIL *</label><input id="qEmail" name="email" type="email" required autoComplete="email" /><span className="err">VALID EMAIL REQUIRED</span></div>
-            <div className="f-field"><label htmlFor="qCity">LOCATION</label><select id="qCity" name="city"><optgroup label="Lagos"><option>Lagos</option><option>Lekki Phase 1</option><option>Ajah</option><option>Ikeja GRA</option><option>Sangotedo</option><option>Lekki Phase 2</option><option>Ikoyi</option><option>Victoria Island</option><option>Magodo</option><option>Yaba</option><option>Gbagada</option></optgroup><option>Abuja</option><option>Port Harcourt</option><option>Ibadan</option><option>Other</option></select><span className="err" /></div>
-            <div className="f-field full"><label htmlFor="qInterest">I'M INTERESTED IN</label><select id="qInterest" name="interest"><option>Hybrid Solar + Storage</option><option>Roof-Integrated</option><option>Ground-Mount</option><option>Commercial &amp; Industrial</option><option>Not sure yet</option></select><span className="err" /></div>
+            <div className="f-field"><label htmlFor="qCity">LOCATION</label><select id="qCity" name="city"><optgroup label="Lagos"><option>Lagos</option><option>Festac &amp; Amuwo</option><option>Lekki Phase 1</option><option>Ajah</option><option>Ikeja GRA</option><option>Sangotedo</option><option>Lekki Phase 2</option><option>Ikoyi</option><option>Victoria Island</option><option>Magodo</option><option>Yaba</option><option>Gbagada</option></optgroup><option>Abuja</option><option>Port Harcourt</option><option>Ibadan</option><option>Other</option></select><span className="err" /></div>
+            <div className="f-field full"><label htmlFor="qInterest">I&apos;M INTERESTED IN</label><select id="qInterest" name="interest"><option>Residential Solar and Inverter Installation</option><option>Commercial Solar and Inverter Installation</option><option>Industrial Solar and Inverter Installation</option><option>Repairs and Troubleshooting</option><option>Custom System Design</option><option>Maintenance</option><option>Energy Consultation</option></select><span className="err" /></div>
             <div className="f-field full"><label htmlFor="qMsg">ANYTHING ELSE?</label><textarea id="qMsg" name="message" rows="3" /><span className="err" /></div>
           </div>
           <button className="pill magnet" type="submit">Request My Quote</button>
@@ -458,13 +437,12 @@ export default function IndexPage() {
         <div className="form-success" id="formSuccess">
           <div className="ok">✓</div>
           <h4>Request received.</h4>
-          <p>Our surveys team will call you within 24 hours to book your free drone survey.</p>
+          <p>Our team will call you within 24 hours to schedule your free energy assessment.</p>
         </div>
       </div>
     </div>
   </section>
 
-  
   <div className="sec-head">
     <h2 data-reveal="">Helpful insights &amp; <em>energy guides</em></h2>
     <p className="note" data-reveal="">LATEST FROM<br />OUR BLOG</p>
@@ -501,16 +479,15 @@ export default function IndexPage() {
     </div>
   </section>
 
-  
   <section className="faq on-dark" data-acc="">
     <div className="head"><h2 data-reveal="">FAQs from<br />Nigerian solar customers.</h2></div>
     <div className="faq-item">
       <button className="faq-q">How does a solar energy system actually work?<span className="plus">+</span></button>
-      <div className="faq-a"><p>It's simpler than it sounds! Solar panels installed on your roof absorb sunlight and convert it into clean electricity. Your inverter then changes that electricity into the standard power your home or business uses for appliances. Any extra power produced during the day is stored safely in high-capacity lithium batteries so you have seamless, uninterrupted power through the night or during grid outages.</p></div>
+      <div className="faq-a"><p>It&apos;s simpler than it sounds! Solar panels installed on your roof absorb sunlight and convert it into clean electricity. Your inverter then changes that electricity into the standard power your home or business uses for appliances. Any extra power produced during the day is stored safely in high-capacity lithium batteries so you have seamless, uninterrupted power through the night or during grid outages.</p></div>
     </div>
     <div className="faq-item">
       <button className="faq-q">Can solar power my entire home or business?<span className="plus">+</span></button>
-      <div className="faq-a"><p>Yes, absolutely! Solar can easily run high-energy appliances like air conditioners, refrigerators, water pumps, televisions, and lighting. Because <strong>we design before we install</strong>, we carefully assess your property's specific load requirements first. This ensures your system is sized correctly to run everything you need reliably and safely.</p></div>
+      <div className="faq-a"><p>Yes, absolutely! Solar can easily run high-energy appliances like air conditioners, refrigerators, water pumps, televisions, and lighting. Because <strong>we design before we install</strong>, we carefully assess your property&apos;s specific load requirements first. This ensures your system is sized correctly to run everything you need reliably and safely.</p></div>
     </div>
     <div className="faq-item">
       <button className="faq-q">Do solar panels still work on rainy or cloudy days in Lagos?<span className="plus">+</span></button>
@@ -522,11 +499,11 @@ export default function IndexPage() {
     </div>
     <div className="faq-item">
       <button className="faq-q">How long does the installation process take?<span className="plus">+</span></button>
-      <div className="faq-a"><p>Once we've completed your custom energy assessment and finalized your design, the physical installation typically takes <strong>1 to 2 days</strong>. Our team works neatly and efficiently to ensure zero disruption to your home or business routine.</p></div>
+      <div className="faq-a"><p>Once we&apos;ve completed your custom energy assessment and finalized your design, the physical installation typically takes <strong>1 to 2 days</strong>. Our team works neatly and efficiently to ensure zero disruption to your home or business routine.</p></div>
     </div>
     <div className="faq-item">
       <button className="faq-q">Can I start with a smaller backup system and upgrade later?<span className="plus">+</span></button>
-      <div className="faq-a"><p>Yes, definitely! We build modular, future-proof systems. If you're working with a specific budget, you can start with a basic Inverter &amp; Lithium Battery setup to replace your generator during grid outages, and we can seamlessly add solar panels or additional batteries as your energy needs expand.</p></div>
+      <div className="faq-a"><p>Yes, definitely! We build modular, future-proof systems. If you&apos;re working with a specific budget, you can start with a basic Inverter &amp; Lithium Battery setup to replace your generator during grid outages, and we can seamlessly add solar panels or additional batteries as your energy needs expand.</p></div>
     </div>
     <div className="faq-item">
       <button className="faq-q">How much money can I really save on generator fuel?<span className="plus">+</span></button>
@@ -538,10 +515,9 @@ export default function IndexPage() {
     </div>
   </section>
 
-  
   <section className="area">
     <div className="map" data-reveal="">
-      <svg viewBox="0 0 400 400" width="100%" role="img" aria-label="Service coverage radiating from the Festac headquarters in Lagos across Nigeria">
+      <svg viewBox="0 0 400 400" width="100%" role="img" aria-label={`${site.name} service coverage radiating from Festac Town, Lagos across Nigeria`}>
         <circle cx="200" cy="210" r="60" fill="none" stroke="rgba(14,14,12,.18)" />
         <circle cx="200" cy="210" r="115" fill="none" stroke="rgba(14,14,12,.14)" />
         <circle cx="200" cy="210" r="170" fill="none" stroke="rgba(14,14,12,.1)" />
@@ -564,7 +540,7 @@ export default function IndexPage() {
     <div className="txt">
       <span className="eyebrow" data-reveal="">COVERAGE</span>
       <h2 data-reveal="">Trusted solar solutions, <em>right where you are</em>.</h2>
-      <p data-reveal="">Headquartered in Amuwo-Festac, Lagos, with the capacity to design and install systems across Nigeria. Wherever you need reliable power, our team is ready to help.</p>
+      <p data-reveal="">Headquartered at {site.address}, with the capacity to design and install systems across Nigeria. Wherever you need reliable, guaranteed energy, our team is ready to help.</p>
       <div className="cities-group" data-reveal="">
         <div className="cg">
           <span className="cg-label">LAGOS — HQ</span>
@@ -578,9 +554,8 @@ export default function IndexPage() {
     </div>
   </section>
 
-  
   <section className="cta">
-    <h2 data-reveal="">Sun's out.<br />Save on.</h2>
+    <h2 data-reveal="">Sun&apos;s out.<br />Save on.</h2>
     <a className="pill magnet" href="/contact#quote" data-reveal="">Book A Survey</a>
     <p className="fine" data-reveal="">SURVEYS ARE FREE — INSTALL SLOTS THIS MONTH: 7 — RESPONSE WITHIN 24H</p>
   </section>

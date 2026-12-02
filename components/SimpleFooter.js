@@ -1,25 +1,30 @@
+import { site } from "@/lib/site";
+
 export function SimpleFooter() {
   return (
     <footer>
-      <a className="giant" href="/">ACCESS</a>
+      <a className="giant" href="/">AMX TECHNOLOGY</a>
       <div className="foot-grid">
         <div>
-          <b>Reliable power. Clean energy.</b>
-          <p>Powering today, building a cleaner and more reliable tomorrow.</p>
+          <a className="foot-logo" href="/" aria-label={site.name}>
+            <img src={site.logo} alt={site.name} width="124" height="52" loading="lazy" decoding="async" />
+          </a>
+          <p>{site.coreMessage}.</p>
         </div>
         <div>
           <a href="/systems">Services</a>
+          <a href="/shop">Shop</a>
           <a href="/projects">Projects</a>
           <a href="/service-areas">Locations</a>
           <a href="/about">About</a>
         </div>
         <div>
-          <a href="tel:+2349056977454">+234 905 697 7454</a>
-          <a href="mailto:accesssolarenergy@gmail.com">accesssolarenergy@gmail.com</a>
-          <span>56 Casco Street, Agboju, Amuwo, Festac, Lagos 102314</span>
+          <a href={site.phoneHref}>{site.phone}</a>
+          <a href={site.emailHref}>{site.email}</a>
+          <span>{site.address}</span>
         </div>
       </div>
-      <small>© 2026 ACCESS SOLAR ENERGY. ALL RIGHTS RESERVED.</small>
+      <small>© 2026 {site.name}. ALL RIGHTS RESERVED.</small>
     </footer>
   );
 }

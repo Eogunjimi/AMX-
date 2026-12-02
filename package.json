@@ -1,8 +1,8 @@
 {
-  "name": "access-energy-website",
+  "name": "amx-technology-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Access Energy — solar, inverter and battery installations across Nigeria.",
+  "description": "AMX TECHNOLOGY — Ensuring every home and business runs on reliable, guaranteed energy.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

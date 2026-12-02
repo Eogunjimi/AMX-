@@ -1,11 +1,15 @@
+import { ClientSync } from "@/components/ClientSync";
+import { site } from "@/lib/site";
+
 export function PageEffects() {
   return (
     <>
-      <div id="preloader">
+      <ClientSync />
+      <div id="preloader" suppressHydrationWarning>
         <span className="pre-logo">
-          <img src="/img/logo.png" alt="Access Solar Energy" width="121" height="88" />
+          <img src={site.logo} alt={site.name} width="115" height="48" />
         </span>
-        <span id="preCount">000</span>
+        <span id="preCount" suppressHydrationWarning>000</span>
       </div>
       <div id="cDot" />
       <div id="cRing" />

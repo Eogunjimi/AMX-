@@ -1,6 +1,7 @@
 import { FullPage } from "@/components/FullPage";
 import { postBodies } from "@/lib/postBodies";
 import { posts } from "@/lib/posts";
+import { site } from "@/lib/site";
 
 export function BlogPost({ post }) {
   const related = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
@@ -15,7 +16,7 @@ export function BlogPost({ post }) {
           <div className="post-meta">
             <span>{post.date}</span>
             <span>{post.read}</span>
-            <span>ACCESS SOLAR ENERGY TEAM</span>
+            <span>{site.name} TEAM</span>
           </div>
           <img className="post-cover" src={post.image} alt={post.title} />
         </section>

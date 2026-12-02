@@ -1,8 +1,9 @@
 import { FullPage } from "@/components/FullPage";
+import { site } from "@/lib/site";
 
 export const metadata = {
-  "title": "Service Areas — ACCESS ENERGY | Solar & Inverter Installation Across Lagos & Nigeria",
-  "description": "Access Solar Energy installs residential and commercial solar, inverter and battery systems across Lagos and nationwide — find your location below."
+  title: `Service Areas — ${site.name} | Solar & Inverter Installation Across Lagos & Nigeria`,
+  description: `${site.name} installs residential, commercial and industrial solar, inverter and battery systems across Lagos and nationwide — find your location below.`,
 };
 
 export default function ServiceAreasPage() {
@@ -13,7 +14,7 @@ export default function ServiceAreasPage() {
   <section className="page-hero">
     <span className="crumb">( HOME <i>/</i> LOCATIONS )</span>
     <h1>Service Areas — Solar Power, <em>Right Where You Are</em></h1>
-    <p className="intro">Access Solar Energy installs and supports residential and commercial solar, inverter and battery systems across Lagos and nationwide. Pick your location below for a page tailored to your area.</p>
+    <p className="intro">{site.name} installs and supports residential, commercial and industrial solar, inverter and battery systems across Lagos and nationwide. Pick your location below for a page tailored to your area.</p>
     <div className="ph-row">
       <span>200+ INSTALLATIONS</span>
       <span><b>21</b> SERVICE AREAS</span>
@@ -61,7 +62,7 @@ export default function ServiceAreasPage() {
   </section>
 
   <section className="quote-sec on-dark" id="quote">
-    <div><span className="eyebrow">DON'T SEE YOUR AREA?</span><h2>We may still be able to <em>help</em></h2><p>We regularly take on projects outside our core service areas. Tell us where you're based and what you need, and we'll let you know honestly if we can help.</p><a href="tel:+2349056977454">CALL +234 905 697 7454</a></div>
+    <div><span className="eyebrow">DON&apos;T SEE YOUR AREA?</span><h2>We may still be able to <em>help</em></h2><p>We regularly take on projects outside our core service areas. Tell us where you&apos;re based and what you need, and we&apos;ll let you know honestly if we can help.</p><a href={site.phoneHref}>CALL {site.phone}</a></div>
     <div className="form-card">
       <form id="areaQuoteForm" noValidate><h3>Request a free quote</h3>
         <div className="f-grid">
