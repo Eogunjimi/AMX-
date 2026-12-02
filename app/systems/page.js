@@ -1,8 +1,9 @@
 import { FullPage } from "@/components/FullPage";
+import { site } from "@/lib/site";
 
 export const metadata = {
-  "title": "SYSTEMS — ACCESS ENERGY | Hybrid, roof-integrated, ground-mount & C&I solar",
-  "description": "Four ways to own your power. Hybrid solar + storage, roof-integrated arrays, ground-mount and commercial systems by Access Energy."
+  title: `SYSTEMS — ${site.name} | Hybrid, roof-integrated, ground-mount & C&I solar`,
+  description: `Four ways to own your power. Hybrid solar + storage, roof-integrated arrays, ground-mount and commercial systems by ${site.name}. ${site.coreMessage}.`,
 };
 
 export default function SystemsPage() {
@@ -13,7 +14,7 @@ export default function SystemsPage() {
   <section className="page-hero">
     <span className="crumb">( HOME <i>/</i> SYSTEMS )</span>
     <h1>Solar Systems &amp; Backup Power — Built Around <em>Your Load</em></h1>
-    <p className="intro">Four ways to own your own power. Every system below is designed against your real load profile, installed by salaried certified crews, and monitored for life.</p>
+    <p className="intro">{site.coreMessage}. Every system below is designed against your real load profile, installed by certified crews, and supported for the long run.</p>
     <div className="ph-row">
       <span>(01–04) CATALOGUE</span>
       <span>TIER-1 PANELS <b>ONLY</b></span>
@@ -21,7 +22,6 @@ export default function SystemsPage() {
     </div>
   </section>
 
-  
   <section className="sys-detail" id="hybrid">
     <div className="img" data-reveal=""><img src="/img/battery.jpg" alt="Hybrid solar plus battery storage system" /></div>
     <div className="txt">
@@ -39,7 +39,6 @@ export default function SystemsPage() {
     </div>
   </section>
 
-  
   <section className="sys-detail flip" id="roof">
     <div className="img" data-reveal=""><img src="/img/roof-aerial.jpg" alt="Roof integrated all-black solar array" /></div>
     <div className="txt">
@@ -57,7 +56,6 @@ export default function SystemsPage() {
     </div>
   </section>
 
-  
   <section className="sys-detail" id="ground">
     <div className="img" data-reveal=""><img src="/img/ground.jpg" alt="Ground mount solar array in a garden" /></div>
     <div className="txt">
@@ -75,7 +73,6 @@ export default function SystemsPage() {
     </div>
   </section>
 
-  
   <section className="sys-detail flip" id="ci">
     <div className="img" data-reveal=""><img src="/img/commercial.jpg" alt="Commercial rooftop solar array at dusk" /></div>
     <div className="txt">
@@ -96,7 +93,7 @@ export default function SystemsPage() {
   <section className="cta">
     <h2 data-reveal="">Not sure<br />which fits?</h2>
     <a className="pill magnet" href="/contact#quote" data-reveal="">Book A Free Survey</a>
-    <p className="fine" data-reveal="">THE DRONE SHADE REPORT TELLS US IN 40 MINUTES — RESPONSE WITHIN 24H</p>
+    <p className="fine" data-reveal="">FREE SITE &amp; LOAD ASSESSMENT — RESPONSE WITHIN 24H</p>
   </section>
 
 </main>

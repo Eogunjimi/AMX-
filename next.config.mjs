@@ -10,6 +10,32 @@ const nextConfig = {
       { source: "/:slug.html", destination: "/:slug" },
     ];
   },
+  // Services were reorganised into the seven-item list below. Keep the old
+  // URLs working for bookmarks and search results.
+  async redirects() {
+    return [
+      {
+        source: "/residential-solar-installation",
+        destination: "/residential-solar-inverter-installation",
+        permanent: true,
+      },
+      {
+        source: "/commercial-solar-installation",
+        destination: "/commercial-solar-inverter-installation",
+        permanent: true,
+      },
+      {
+        source: "/inverter-systems",
+        destination: "/custom-system-design",
+        permanent: true,
+      },
+      {
+        source: "/lithium-battery-storage",
+        destination: "/maintenance",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

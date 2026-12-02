@@ -1,8 +1,9 @@
 import { FullPage } from "@/components/FullPage";
+import { site } from "@/lib/site";
 
 export const metadata = {
-  "title": "ADVICE — ACCESS ENERGY | Solar advice, trends and seasonal tips",
-  "description": "Field notes from the Helios engineering team: battery sizing, all-black panels, and the diesel-vs-solar math."
+  title: `ADVICE — ${site.name} | Solar advice, trends and seasonal tips`,
+  description: `Field notes from the ${site.name} engineering team: battery sizing, all-black panels, and the diesel-vs-solar math.`,
 };
 
 export default function AdvicePage() {
@@ -25,15 +26,15 @@ export default function AdvicePage() {
     <div className="txt">
       <span className="eyebrow" data-reveal="">SEP 2026 — STORAGE</span>
       <h3 data-reveal="">Sizing a battery for Lagos load-shedding</h3>
-      <p data-reveal="">The most expensive mistake we fix is a battery sized from a brochure, not from a load audit. Storage should be sized against your actual night-time load — the hours between sunset and the morning's first kettle — not against the size of your panels.</p>
+      <p data-reveal="">The most expensive mistake we fix is a battery sized from a brochure, not from a load audit. Storage should be sized against your actual night-time load — the hours between sunset and the morning&apos;s first kettle — not against the size of your panels.</p>
       <h4 data-reveal="">Do this first</h4>
       <ul data-reveal="">
         <li>List what actually runs at night: fridge, freezer, TV, fans, routers, pumps, AC (be honest).</li>
-        <li>Multiply watts by hours to get your night kWh. A typical Lekki home lands between 6–10 kWh.</li>
+        <li>Multiply watts by hours to get your night kWh. A typical Lagos home lands between 6–10 kWh.</li>
         <li>Add 20% headroom for battery round-trip efficiency and old-fridge surprises.</li>
         <li>Keep the AC on its own circuit — if you must run it at night, size for it separately or not at all.</li>
       </ul>
-      <p data-reveal="">Rule of thumb from the yard: 5 kWh of LFP per bedroom that sleeps with the AC off, and a serious conversation if it sleeps with the AC on. Our surveys measure this with a week of logging before we quote a single cell.</p>
+      <p data-reveal="">Rule of thumb from the field: 5 kWh of LFP per bedroom that sleeps with the AC off, and a serious conversation if it sleeps with the AC on. Our surveys measure this before we quote a single cell.</p>
     </div>
   </article>
 
@@ -42,14 +43,14 @@ export default function AdvicePage() {
     <div className="txt">
       <span className="eyebrow" data-reveal="">AUG 2026 — DESIGN</span>
       <h3 data-reveal="">Why all-black panels are winning Nigerian roofs</h3>
-      <p data-reveal="">Ten years ago, all-black modules cost you 4–6% efficiency for the look. Today's N-type all-black cells have closed that gap to under 2%, and on a visible roof the aesthetic dividend is real: an array that reads as architecture adds value at resale in a way a blue-grid patchwork never did.</p>
+      <p data-reveal="">Ten years ago, all-black modules cost you 4–6% efficiency for the look. Today&apos;s N-type all-black cells have closed that gap to under 2%, and on a visible roof the aesthetic dividend is real: an array that reads as architecture adds value at resale in a way a blue-grid patchwork never did.</p>
       <h4 data-reveal="">What we spec, and why</h4>
       <ul data-reveal="">
         <li>All-black cells with black backsheets and dark frames — no silver gridlines shouting from the street.</li>
-        <li>Concealed cabling and black MC4 runs; the difference is in the details people feel but can't name.</li>
+        <li>Concealed cabling and black MC4 runs; the difference is in the details people feel but can&apos;t name.</li>
         <li>Rail kits torqued and marked — a pretty array that leaks is just a pretty leak.</li>
       </ul>
-      <p data-reveal="">The one place we still spec standard blue-cell modules: ground-mount arrays behind a hedge, where nobody sees them and every naira should go to yield. Looks where it's seen, yield where it isn't.</p>
+      <p data-reveal="">The one place we still spec standard blue-cell modules: ground-mount arrays behind a hedge, where nobody sees them and every naira should go to yield. Looks where it&apos;s seen, yield where it isn&apos;t.</p>
     </div>
   </article>
 
@@ -57,15 +58,15 @@ export default function AdvicePage() {
     <div className="img" data-reveal=""><img src="/img/commercial.jpg" alt="Warehouse roof covered in solar panels at dusk" /></div>
     <div className="txt">
       <span className="eyebrow" data-reveal="">JUL 2026 — C&amp;I</span>
-      <h3 data-reveal="">Diesel vs solar: the c&amp;I math in 2026</h3>
-      <p data-reveal="">Every facilities manager knows the fuel bill; fewer know the true runtime cost. Add maintenance, oil, filters, depreciation and the night security of a generator that dies at 2 a.m., and diesel's effective cost per kWh in Lagos sits far above the pump price suggests.</p>
+      <h3 data-reveal="">Diesel vs solar: the C&amp;I math in 2026</h3>
+      <p data-reveal="">Every facilities manager knows the fuel bill; fewer know the true runtime cost. Add maintenance, oil, filters, depreciation and the night security of a generator that dies at 2 a.m., and diesel&apos;s effective cost per kWh in Lagos sits far above the pump price suggests.</p>
       <h4 data-reveal="">The spreadsheet, simplified</h4>
       <ul data-reveal="">
         <li>Diesel effective cost: fuel + service + downtime risk, per kWh actually delivered.</li>
         <li>Solar levelised cost: capex ÷ (25 years × annual yield), typically a fraction of diesel.</li>
         <li>Hybrid strategy: solar carries the base load, the generator becomes backup for the 3% of hours that need it.</li>
       </ul>
-      <p data-reveal="">On our 2026 C&amp;I projects, paybacks have landed between 2.6 and 3.4 years. After that, the roof is simply profit. Bring us your fuel logbook — we'll show you the number in one meeting.</p>
+      <p data-reveal="">On our 2026 C&amp;I projects, paybacks have landed between 2.6 and 3.4 years. After that, the roof is simply profit. Bring us your fuel logbook — we&apos;ll show you the number in one meeting.</p>
     </div>
   </article>
 

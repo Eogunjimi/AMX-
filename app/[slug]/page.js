@@ -3,6 +3,7 @@ import { BlogPost } from "@/components/BlogPost";
 import { LocationPage } from "@/components/LocationPage";
 import { getLocation, locations } from "@/lib/locations";
 import { getPost, posts } from "@/lib/posts";
+import { localBusinessProvider, site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 }
 
 function locationDescription(name) {
-  return `Professional solar, inverter and battery installation in ${name}. Access Solar Energy designs and installs systems sized for your home or business, backed by local support and a 200+ installation track record.`;
+  return `Professional solar, inverter and battery installation in ${name}. ${site.name} designs and installs systems sized for your home or business — ${site.coreMessage.toLowerCase()}.`;
 }
 
 export async function generateMetadata({ params }) {
@@ -22,17 +23,17 @@ export async function generateMetadata({ params }) {
   const location = getLocation(slug.replace(/-solar-installation$/, ""));
 
   if (location) {
-    const title = `${location.name} Solar Installation | Access Solar Energy`;
+    const title = `${location.name} Solar Installation | ${site.name}`;
     const description = locationDescription(location.name);
     const area = location.name.toLowerCase();
     return {
       title,
       description,
-      keywords: `${area} solar installation, solar panels ${area}, inverter installation ${area}, battery backup ${area}, Access Solar Energy`,
+      keywords: `${area} solar installation, solar panels ${area}, inverter installation ${area}, battery backup ${area}, ${site.name}`,
       robots: "index, follow, max-image-preview:large",
       openGraph: {
         type: "website",
-        siteName: "Access Solar Energy",
+        siteName: site.name,
         locale: "en_NG",
         title,
         description,
@@ -47,14 +48,14 @@ export async function generateMetadata({ params }) {
 
   const post = getPost(slug);
   if (post) {
-    const title = `${post.title} | Access Solar Energy Blog`;
+    const title = `${post.title} | ${site.name} Blog`;
     return {
       title,
       description: post.excerpt,
       robots: "index, follow, max-image-preview:large",
       openGraph: {
         type: "article",
-        siteName: "Access Solar Energy",
+        siteName: site.name,
         locale: "en_NG",
         title,
         description: post.excerpt,
@@ -86,20 +87,7 @@ export default async function DynamicPage({ params }) {
         { "@type": "City", name: location.name },
         { "@type": "Country", name: "Nigeria" },
       ],
-      provider: {
-        "@type": "LocalBusiness",
-        name: "Access Solar Energy",
-        email: "accesssolarenergy@gmail.com",
-        telephone: "+234 905 697 7454",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "56 Casco Street, Agboju, Amuwo",
-          addressLocality: "Festac",
-          addressRegion: "Lagos",
-          postalCode: "102314",
-          addressCountry: "NG",
-        },
-      },
+      provider: localBusinessProvider,
       offers: {
         "@type": "Offer",
         availability: "https://schema.org/InStock",

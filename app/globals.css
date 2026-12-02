@@ -1,4 +1,4 @@
-/* ============ ACCESS ENERGY — shared design system ============ */
+/* ============ AMX TECHNOLOGY — shared design system ============ */
 :root{
   --paper:#F1F1EC;
   --card:#FFFFFF;
@@ -43,10 +43,12 @@ section{position:relative;z-index:2}
 #preloader{
   position:fixed;inset:0;background:var(--paper);z-index:120;
   display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;
-  transition:transform .7s cubic-bezier(.76,0,.24,1);
+  transition:transform .7s cubic-bezier(.76,0,.24,1),visibility 0s linear .75s;
 }
-#preloader.done{transform:translateY(-101%)}
-.pre-logo{font-weight:700;letter-spacing:-.02em;font-size:20px}
+#preloader.done{transform:translateY(-101%);pointer-events:none;visibility:hidden}
+.pre-logo{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.04em;font-size:20px}
+.pre-logo img{display:block;height:36px;width:auto}
+.pre-logo i{font-style:normal;color:var(--lime)}
 #preCount{font-family:var(--mono);font-size:12px;letter-spacing:.1em}
 
 /* ---------- cursor ---------- */
@@ -522,6 +524,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .q-phone{display:block;font-weight:700;letter-spacing:-.02em;font-size:clamp(1.4rem,2.6vw,2.2rem);margin-bottom:8px;transition:color .2s}
 .q-phone:hover{color:var(--lime)}
 .q-lines{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--paper-mute);display:grid;gap:8px;margin-top:26px}
+.q-lines a:hover{color:var(--lime)}
 .form-card{background:var(--card);color:var(--ink);border-radius:8px;padding:clamp(24px,3vw,40px);box-shadow:0 40px 90px rgba(0,0,0,.35)}
 .form-card h3{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.18em;margin-bottom:26px}
 .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -644,21 +647,56 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .specs dd{color:var(--ink);text-align:right}
 @media (max-width:960px){.sys-detail{grid-template-columns:1fr}.sys-detail .img,.sys-detail .txt,.sys-detail.flip .img,.sys-detail.flip .txt{grid-column:1/-1;order:initial;padding:0}.sys-detail .txt{margin-top:32px}}
 
-/* ---------- projects grid ---------- */
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:8vh 4vw 12vh}
-.proj-card{border:1px solid var(--hair);border-radius:6px;overflow:hidden;background:var(--card)}
-.proj-card .img{aspect-ratio:4/3;overflow:hidden}
-.proj-card .img img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.65,.2,1)}
-.proj-card:hover .img img{transform:scale(1.06)}
-.proj-card .body{padding:20px}
-.proj-card .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);margin-bottom:10px}
-.proj-card .meta i{font-style:normal;color:var(--lime)}
-.proj-card h3{font-weight:700;letter-spacing:-.02em;font-size:18px;margin-bottom:6px}
-.proj-card p{font-size:13px;color:var(--mute)}
-.proj-card .stats{display:flex;gap:22px;margin-top:16px;border-top:1px solid var(--hair);padding-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mute)}
-.proj-card .stats b{color:var(--ink);font-weight:400;display:block;font-size:13px}
-@media (max-width:1080px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:700px){.proj-grid{grid-template-columns:1fr}}
+/* ---------- projects grid ----------
+   Simple portfolio cards: one photo, one category tag, location/year,
+   a short title and description, and a single headline result. */
+.proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:8vh 4vw 12vh}
+.proj-card{
+  border:1px solid var(--hair);border-radius:var(--radius-lg);overflow:hidden;
+  background:var(--card);display:flex;flex-direction:column;
+  transition:transform .28s cubic-bezier(.2,.65,.2,1),box-shadow .28s,border-color .28s;
+}
+.proj-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--hair-strong)}
+.proj-card .img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--paper)}
+.proj-card .img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.2,.65,.2,1);
+}
+.proj-card:hover .img img{transform:scale(1.05)}
+.proj-tag{
+  position:absolute;left:16px;top:16px;
+  background:rgba(241,241,236,.92);backdrop-filter:blur(8px);
+  border:1px solid var(--hair-strong);border-radius:999px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;font-weight:700;
+  padding:6px 12px;color:var(--ink);text-transform:uppercase;
+}
+.proj-card .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.proj-card .meta{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;
+  color:var(--mute);margin-bottom:10px;text-transform:uppercase;
+}
+.proj-card .meta i{font-style:normal;color:var(--ink);font-weight:600;flex:0 0 auto}
+.proj-card h3{
+  font-weight:640;letter-spacing:-.02em;line-height:1.22;
+  font-size:clamp(1.1rem,1.45vw,1.3rem);margin-bottom:8px;
+}
+.proj-card p{font-size:14.5px;line-height:1.6;color:var(--mute);margin-bottom:20px}
+.proj-stat{
+  margin-top:auto;padding-top:16px;
+  display:flex;align-items:baseline;gap:10px;
+  border-top:1px solid var(--hair);
+}
+.proj-stat b{
+  font-weight:700;letter-spacing:-.03em;font-size:24px;color:var(--forest);
+  line-height:1;
+}
+.proj-stat span{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;
+  color:var(--mute);text-transform:uppercase;
+}
+@media (max-width:1080px){.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.proj-grid{grid-template-columns:1fr;gap:20px;padding:6vh 4vw 9vh}}
 
 /* ---------- articles ---------- */
 .article{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:8vh 4vw;border-bottom:1px solid var(--hair)}
@@ -713,8 +751,9 @@ footer{
 }
 footer > *:not(.foot-glow){position:relative;z-index:1}
 
-/* signature wordmark - unchanged from the original footer */
-.giant{font-weight:900;text-transform:uppercase;letter-spacing:-.065em;line-height:.78;font-size:clamp(4.5rem,17vw,16rem);color:transparent;-webkit-text-stroke:1.5px rgba(246,244,239,.32);user-select:none}
+/* signature wordmark - scaled slightly so the 14-letter AMX TECHNOLOGY
+   fits cleanly inside the padded footer without clipping on the right */
+.giant{font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-size:clamp(1.65rem,7.6vw,8.2rem);white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(246,244,239,.32);user-select:none}
 @supports not (-webkit-text-stroke:1px black){.giant{color:rgba(247,246,242,.15)}}
 
 /* columns */
@@ -1587,22 +1626,20 @@ body.menu-lock{overflow:hidden}
       anchor (originally text-only); the footer carries .foot-logo.
    ===================================================================== */
 /* ---- logo lockup ---- */
-.wordmark{display:flex;align-items:center;gap:9px}
-.wordmark .brand-mark{display:block;height:34px;width:auto}
-.foot-logo{display:inline-block;line-height:0}
-.foot-logo img{display:block;height:84px;width:auto}
+.wordmark{display:inline-flex;align-items:center;line-height:0}
+.wordmark .brand-mark{display:block;height:42px;width:auto}
+.pre-logo img{display:block;height:44px;width:auto}
+.foot-cols a.foot-logo,.foot-logo{
+  display:inline-flex;align-items:center;line-height:0;
+  color:var(--paper);margin-bottom:0;
+}
+.foot-logo img{display:block;height:52px;width:auto}
 
-/* ---- mobile bar balance: logo lockup | quote pill | burger ----
-   One home for every mobile header size, so the three groups scale as a
-   set and always fit with breathing room: the emblem lockup and the CTA
-   shrink together, and leftover width lands between them (nav-cta keeps
-   margin-left:auto, so the logo hugs the left edge and the actions hug
-   the right). Supersedes the older compact rules above by source order. */
+/* ---- mobile bar balance: logo | quote pill | burger ---- */
 @media (max-width:600px){
   .nav{gap:14px}
   .nav-cta{gap:10px}
-  .wordmark{font-size:15px;gap:8px}
-  .wordmark .brand-mark{height:29px}
+  .wordmark .brand-mark{height:36px}
   .nav-cta .pill{font-size:11.5px;padding:0 5px 0 13px;height:40px;gap:7px}
   .nav-cta .pill::after{width:24px;height:24px;flex:0 0 24px;font-size:11px}
   .nav-burger{width:40px;height:40px;flex-basis:40px}
@@ -1610,26 +1647,16 @@ body.menu-lock{overflow:hidden}
 @media (max-width:480px){
   .nav{gap:10px}
   .nav-cta{gap:8px}
-  .wordmark{font-size:13px;gap:7px}
-  .wordmark .brand-mark{height:26px}
+  .wordmark .brand-mark{height:33px}
   .nav-cta .pill{font-size:11px;padding:0 5px 0 12px;height:38px;gap:6px}
   .nav-cta .pill::after{width:22px;height:22px;flex:0 0 22px;font-size:10.5px}
   .nav-burger{width:38px;height:38px;flex-basis:38px}
 }
-@media (max-width:360px){
-  .wordmark{font-size:12.5px;gap:6px}
-  .wordmark .brand-mark{height:25px}
+@media (max-width:375px){
+  .wordmark .brand-mark{height:30px}
   .nav-cta .pill{font-size:10.5px;padding:0 4px 0 11px;height:36px;gap:5px}
   .nav-cta .pill::after{width:21px;height:21px;flex:0 0 21px;font-size:10px}
   .nav-burger{width:36px;height:36px;flex-basis:36px}
-}
-/* Very narrow phones (<=330px): the full lockup cannot stay legible next
-   to the CTA, so the bar carries the emblem alone. The name still reads
-   in the menu drawer and the footer. */
-@media (max-width:330px){
-  .wordmark{gap:0}
-  .wordmark > span{display:none}
-  .wordmark .brand-mark{height:30px}
 }
 
 /* ---- hero: two-part subtitle ---- */
@@ -1637,13 +1664,18 @@ body.menu-lock{overflow:hidden}
 .hero--dark .hero-body{margin-top:12px;color:var(--paper-mute);font-size:15.5px;line-height:1.65;max-width:52ch}
 .hero--dark .hero-body strong{color:var(--paper-soft);font-weight:600}
 
-/* ---- panel-type cards ---- */
-.values--panels .value{padding:0;overflow:hidden}
-.values--panels .card-img{display:block;width:100%;height:150px;object-fit:cover;border-bottom:1.5px solid var(--hair);transition:transform .5s cubic-bezier(.2,.65,.15,1)}
-.values--panels .value:hover .card-img{transform:scale(1.04)}
-.values--panels .v-body{padding:22px;display:flex;flex-direction:column;flex:1}
-.values--panels .v-body h3{margin:0 0 8px}
-@media (max-width:560px){.values--panels .card-img{height:180px}}
+.marquee.dark + .svc-acc{border-top:1px solid var(--paper-hair)}
+
+.prod-ico{
+  position:absolute;top:14px;right:14px;z-index:2;
+  width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;
+  color:var(--ink);opacity:.78;
+  transition:opacity .22s,background .22s,transform .22s;
+}
+.shop-card:hover .prod-ico{
+  opacity:1;background:var(--lime);transform:scale(1.06);
+}
 
 /* =====================================================================
    5. HOMEPAGE ALL-CAPS SECTION TITLES
@@ -1680,4 +1712,93 @@ body.menu-lock{overflow:hidden}
     height:var(--nav-h);min-height:0;padding-bottom:0;
     flex-wrap:nowrap;
   }
+}
+
+/* =====================================================================
+   SHOP
+   Product catalogue. Shares the flush 4-corner-rounded studio image,
+   20px soft card shell, category subtitle and mono spec rows with Home.
+   ===================================================================== */
+.shop-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;padding:8vh 4vw 12vh;
+}
+.shop-card{
+  border:1px solid rgba(19,37,26,.09);border-radius:20px;
+  background:var(--card);box-shadow:0 6px 24px rgba(19,37,26,.05);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:opacity .7s ease,transform .28s cubic-bezier(.2,.65,.2,1),box-shadow .28s,border-color .28s;
+}
+.shop-card:hover,
+.shop-card[data-reveal].in:hover{
+  transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--hair-strong);
+}
+.shop-card-img{
+  position:relative;aspect-ratio:4/3;overflow:hidden;
+  border-radius:20px;background:var(--paper);
+}
+.shop-card-img > img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.2,.65,.2,1);
+}
+.shop-card:hover .shop-card-img > img{transform:scale(1.04)}
+.shop-card-body{padding:clamp(20px,2.2vw,28px);display:flex;flex-direction:column;flex:1}
+.shop-card-body h2{
+  font-weight:640;letter-spacing:-.022em;line-height:1.12;
+  font-size:clamp(1.4rem,2.1vw,1.85rem);margin-bottom:4px;
+}
+.shop-cat-sub{
+  font-family:var(--sans);font-size:14px;color:var(--mute);
+  margin-bottom:16px;
+}
+.shop-summary{color:var(--mute);font-size:15px;line-height:1.62;margin-bottom:22px}
+.shop-specs{border-top:1px solid var(--hair);margin:0 0 22px}
+.shop-specs div{
+  display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+  padding:11px 2px;border-bottom:1px solid var(--hair);
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+}
+.shop-specs dt{color:var(--mute)}
+.shop-specs dd{color:var(--ink);font-weight:600;text-align:right}
+.shop-buy{
+  margin-top:auto;padding-top:4px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;
+}
+.shop-price{
+  font-family:var(--sans);font-size:16px;font-weight:700;
+  letter-spacing:-.015em;color:var(--ink);
+}
+@media (max-width:960px){
+  .shop-grid{grid-template-columns:1fr;gap:20px;padding:6vh 4vw 9vh}
+}
+
+/* Buying-help band: same forest surface as the quote section. */
+.shop-help{
+  background:var(--forest);color:var(--paper);
+  display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;
+  padding:11vh 4vw;align-items:center;
+}
+.shop-help>div:first-child{grid-column:1/8}
+.shop-help h2{
+  font-weight:640;letter-spacing:-.022em;line-height:1.02;
+  font-size:clamp(2.2rem,4.6vw,4.4rem);margin-bottom:22px;
+}
+.shop-help p{color:var(--paper-soft);line-height:1.65;max-width:56ch}
+.shop-help-actions{
+  grid-column:8/13;display:flex;flex-direction:column;align-items:flex-start;
+  gap:16px;padding-left:2vw;
+}
+@media (max-width:960px){
+  .shop-help{grid-template-columns:1fr;gap:36px}
+  .shop-help>div:first-child,.shop-help-actions{grid-column:1/-1;padding-left:0}
+}
+
+/* Keep desktop nav links single-line and tighten spacing between 1101px
+   and 1240px so all seven links sit comfortably beside the AMX logo. */
+.nav-links a{white-space:nowrap}
+@media (max-width:1240px) and (min-width:1101px){
+  .nav{gap:18px}
+  .nav-links{gap:2px}
+  .nav-links a{padding:8px 11px;font-size:13.5px}
 }

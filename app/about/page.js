@@ -1,8 +1,9 @@
 import { FullPage } from "@/components/FullPage";
+import { site } from "@/lib/site";
 
 export const metadata = {
-  "title": "ABOUT — ACCESS ENERGY | Three generations of builders, one obsession",
-  "description": "The story of Access Energy: three generations of Nigerian builders who went from re-roofing homes to powering them."
+  title: `ABOUT — ${site.name} | ${site.coreMessage}`,
+  description: `Meet founder ${site.owner} and the ${site.name} team at ${site.address}. ${site.coreMessage}.`,
 };
 
 export default function AboutPage() {
@@ -13,44 +14,44 @@ export default function AboutPage() {
   <section className="page-hero">
     <span className="crumb">( HOME <i>/</i> ABOUT )</span>
     <h1>About<span className="dot">.</span></h1>
-    <p className="intro">We started re-roofing homes and ended up powering them. Same crew, same obsession with doing it right — now measured in gigawatt-hours.</p>
+    <p className="intro">{site.coreMessage}. Led by founder {site.owner} in Festac Town, Lagos, {site.name} engineers, installs and supports custom solar, inverter and lithium battery systems built to perform.</p>
     <div className="ph-row">
-      <span>EST. <b>2014</b> — LAGOS</span>
-      <span><b>3</b> GENERATIONS</span>
-      <span><b>62</b> CREW &amp; ENGINEERS</span>
-      <button className="ghost js-film">( Watch The Film )</button>
+      <span>FESTAC TOWN — <b>LAGOS</b></span>
+      <span>FOUNDER: <b>AKANDE MUTIU</b></span>
+      <span><b>24/7</b> GUARANTEED ENERGY</span>
+      <a className="ghost" href="/contact#quote">Book A Free Assessment</a>
     </div>
   </section>
 
-  <p className="statement" data-reveal="">THREE GENERATIONS OF BUILDERS. ONE OBSESSION: <em>DO IT PROPERLY.</em></p>
+  <p className="statement" data-reveal="">ENSURING EVERY HOME AND BUSINESS RUNS ON <em>RELIABLE, GUARANTEED ENERGY.</em></p>
 
   <section className="story">
     <div className="col" data-reveal="">
-      <h4>( Origin )</h4>
-      <p>2014. A father, son and daughter of builders, re-roofing houses across Lagos. Clients kept asking the same question: "while you're up there — can it also power the house?" We spent two years learning solar the way we learned roofing: properly, or not at all.</p>
+      <h4>( Mission )</h4>
+      <p>{site.name} was founded by {site.owner} with one clear commitment: ensuring every home and business runs on reliable, guaranteed energy — free from noisy generators, rising fuel bills and unpredictable grid outages.</p>
     </div>
     <div className="col" data-reveal="">
       <h4>( Crew )</h4>
-      <p>62 people today — engineers, drone surveyors, electricians and installers. Salaried and certified, never day-labour with a ladder. The crew on your roof has done this hundreds of times, and their name is on the warranty.</p>
+      <p>Based at {site.address}, our engineers, electricians and certified installers handle every project in-house — from the initial appliance load audit to neat cabling, protection and commissioning.</p>
     </div>
     <div className="col" data-reveal="">
       <h4>( Promise )</h4>
-      <p>Fixed quotes, honest yield models, Tier-1 materials and a 10-year workmanship warranty we honour without small print. If a number we promised ever misses, we make it right. That's the whole brand.</p>
+      <p>Transparent quotes, honest sizing, Tier-1 panels, smart hybrid inverters and LiFePO4 batteries backed by solid warranties. When {site.name} designs and installs your power system, we stand behind every watt.</p>
     </div>
   </section>
 
   <section className="about-teaser" style={{paddingTop: "0"}}>
     <figure className="left" data-reveal="">
-      <div className="house-clip"><img src="/img/team.jpg" alt="The Access Energy team" /></div>
-      <figcaption>THE CREW — LEKKI YARD, LAGOS. THREE GENERATIONS OF BUILDERS.</figcaption>
+      <div className="house-clip"><img src="/img/team.jpg" alt={`${site.owner} and the ${site.name} team`} /></div>
+      <figcaption>THE CREW — {site.addressUpper}</figcaption>
     </figure>
     <div className="right">
-      <span className="eyebrow" data-reveal="">THE YARD</span>
-      <h2 data-reveal="">Built like a family business. Because it is one.</h2>
-      <p data-reveal="">Every Helios system is surveyed by drone, modelled to the kWh, and signed off by a named engineer. We grow by referral — most new roofs come from an old customer waving a neighbour over the fence.</p>
+      <span className="eyebrow" data-reveal="">LEADERSHIP &amp; CRAFT</span>
+      <h2 data-reveal="">Led from the front by <em>{site.owner}.</em></h2>
+      <p data-reveal="">Every {site.name} system is sized from a real appliance audit, engineered to match your load and backup hours, and signed off under {site.owner}&apos;s technical oversight. We grow by referral — most new projects come from satisfied homeowners and businesses introducing neighbours and colleagues.</p>
       <ul className="checks" data-reveal="">
-        <li>FAMILY-OWNED SINCE 2014</li>
-        <li>SALARIED CERTIFIED CREWS</li>
+        <li>FOUNDER-LED QUALITY CONTROL</li>
+        <li>TRAINED &amp; CERTIFIED CREWS</li>
         <li>TIER-1 MATERIALS ONLY</li>
         <li>REFERRAL-DRIVEN GROWTH</li>
       </ul>
@@ -60,52 +61,52 @@ export default function AboutPage() {
 
   <div className="marquee dark" aria-hidden="true">
     <div className="marquee-track">
-      <span>HONESTY FIRST</span><span>ENGINEERED PROPERLY</span><span>LASTING CARE</span><span>HOME AT HEART</span>
-      <span>HONESTY FIRST</span><span>ENGINEERED PROPERLY</span><span>LASTING CARE</span><span>HOME AT HEART</span>
+      <span>HONESTY FIRST</span><span>ENGINEERED PROPERLY</span><span>LASTING CARE</span><span>GUARANTEED ENERGY</span>
+      <span>HONESTY FIRST</span><span>ENGINEERED PROPERLY</span><span>LASTING CARE</span><span>GUARANTEED ENERGY</span>
     </div>
   </div>
 
   <div className="sec-head">
-    <h2 data-reveal="">What Helios <em>stands for</em></h2>
-    <p className="note" data-reveal="">FOUR PROMISES ON<br />EVERY SINGLE ROOF</p>
+    <h2 data-reveal="">What {site.name} <em>stands for</em></h2>
+    <p className="note" data-reveal="">FOUR PROMISES ON<br />EVERY INSTALLATION</p>
   </div>
   <section className="values">
-    <div className="value" data-reveal=""><span className="glyph">H</span><h3>Honesty first</h3><p>Fixed quotes, honest yield models and no surprise line-items. Ever.</p></div>
-    <div className="value" data-reveal=""><span className="glyph">E</span><h3>Engineered properly</h3><p>Every array modelled to the kWh against your real load profile.</p></div>
-    <div className="value" data-reveal=""><span className="glyph">L</span><h3>Lasting care</h3><p>10-year workmanship warranty, lifetime monitoring, 48-hour response.</p></div>
+    <div className="value" data-reveal=""><span className="glyph">A</span><h3>Accountable honesty</h3><p>Fixed quotes, honest load models and no surprise line-items. Ever.</p></div>
+    <div className="value" data-reveal=""><span className="glyph">M</span><h3>Measured engineering</h3><p>Every array and battery bank sized to the kWh against your real load profile.</p></div>
+    <div className="value" data-reveal=""><span className="glyph">X</span><h3>Zero-excuse support</h3><p>Valid warranties, clean workmanship and responsive after-sales care whenever you call.</p></div>
     <div className="value" data-reveal="">
       <span className="glyph"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" strokeWidth="2"><path d="M8 26L28 8l20 18M14 24v24h28V24M24 48V34h8v14" /></svg></span>
-      <h3>Home at heart</h3><p>Every roof treated like our own family's. Three generations in.</p>
+      <h3>Reliable, guaranteed energy</h3><p>{site.coreMessage} — treated with the same care as our own.</p>
     </div>
   </section>
 
   <div className="sec-head">
     <h2 data-reveal="">How it goes</h2>
-    <p className="note" data-reveal="">SURVEY TO SWITCH-ON<br />IN 21 DAYS</p>
+    <p className="note" data-reveal="">ASSESSMENT TO<br />SWITCH-ON</p>
   </div>
   <section className="proc">
-    <div className="proc-step" data-reveal=""><span className="sq">1</span><h3>Survey</h3><p>Drone scan &amp; shade model</p></div>
-    <div className="proc-step" data-reveal=""><span className="sq">2</span><h3>Design</h3><p>Yield to the kWh</p></div>
-    <div className="proc-step" data-reveal=""><span className="sq">3</span><h3>Approve</h3><p>Fixed quote, 0% finance</p></div>
-    <div className="proc-step" data-reveal=""><span className="sq">4</span><h3>Install</h3><p>Two days, zero mess</p></div>
-    <div className="proc-step" data-reveal=""><span className="sq">5</span><h3>Activate</h3><p>Switch-on &amp; app setup</p></div>
-    <div className="proc-step" data-reveal=""><span className="sq">6</span><h3>Monitor</h3><p>Lifetime care</p></div>
+    <div className="proc-step" data-reveal=""><span className="sq">1</span><h3>Assess</h3><p>Appliance &amp; site audit</p></div>
+    <div className="proc-step" data-reveal=""><span className="sq">2</span><h3>Design</h3><p>Sized to your load</p></div>
+    <div className="proc-step" data-reveal=""><span className="sq">3</span><h3>Approve</h3><p>Clear fixed quote</p></div>
+    <div className="proc-step" data-reveal=""><span className="sq">4</span><h3>Install</h3><p>Neat, tidy &amp; tested</p></div>
+    <div className="proc-step" data-reveal=""><span className="sq">5</span><h3>Activate</h3><p>Switch-on &amp; handover</p></div>
+    <div className="proc-step" data-reveal=""><span className="sq">6</span><h3>Support</h3><p>Long-term care</p></div>
   </section>
 
   <section className="numbers">
-    <h2 data-reveal="">The numbers <em>don't lie.</em></h2>
+    <h2 data-reveal="">The numbers <em>don&apos;t lie.</em></h2>
     <div className="stat-grid">
       <div className="stat" data-reveal=""><b><span data-count="4800">0</span></b><span>SYSTEMS INSTALLED</span></div>
-      <div className="stat" data-reveal=""><b><span data-count="12.4" data-dec="1">0</span><i> GWh</i></b><span>GENERATED EVERY YEAR</span></div>
-      <div className="stat" data-reveal=""><b><span data-count="62">0</span></b><span>CREW &amp; ENGINEERS</span></div>
-      <div className="stat" data-reveal=""><b><span data-count="10">0</span><i> YR</i></b><span>WORKMANSHIP WARRANTY</span></div>
+      <div className="stat" data-reveal=""><b><span data-count="12.4" data-dec="1">0</span><i> GWh</i></b><span>GENERATED EVERY YEAR</span></div>
+      <div className="stat" data-reveal=""><b><span data-count="96">0</span><i>%</i></b><span>AVERAGE BILL REDUCTION</span></div>
+      <div className="stat" data-reveal=""><b><span data-count="10">0</span><i> YR</i></b><span>WORKMANSHIP WARRANTY</span></div>
     </div>
   </section>
 
   <section className="cta">
-    <h2 data-reveal="">Come meet<br />the crew.</h2>
+    <h2 data-reveal="">Come talk<br />with our team.</h2>
     <a className="pill magnet" href="/contact#quote" data-reveal="">Book A Survey</a>
-    <p className="fine" data-reveal="">THE YARD IS AT 14 ADMIRALTY WAY, LEKKI — COFFEE'S ON US</p>
+    <p className="fine" data-reveal="">{site.addressUpper} — {site.phone}</p>
   </section>
 
 </main>
