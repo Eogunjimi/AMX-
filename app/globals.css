@@ -1802,3 +1802,116 @@ body.menu-lock{overflow:hidden}
   .nav-links{gap:2px}
   .nav-links a{padding:8px 11px;font-size:13.5px}
 }
+
+/* =====================================================================
+   MOBILE QUOTE FORM — fits the viewport at every width
+   .form-card (#quoteForm) ships on the homepage, contact page, service
+   area hub and four service pages; .sp-form is the sidebar assessment
+   form on every service and location page, and .quick-quote is the
+   homepage lead bar. Four things stopped them fitting phones:
+
+   1. A <select> cannot shrink below its longest option. The interest
+      list runs to "Commercial Solar and Inverter Installation" (~330px
+      at 15px), so that field — and the 1fr track holding it — grew wider
+      than the card. body{overflow-x:clip} means nothing scrolled, so the
+      control simply ran off the card edge and got cut. minmax(0,1fr)
+      tracks, min-width:0 on the field, and width:100% on the controls
+      keep every control inside the card, and the closed select now
+      truncates on its own instead of pushing the layout.
+
+   2. iOS Safari zooms the page when a focused field is under 16px,
+      which reads as the form breaking after the first tap. Fields go to
+      16px on touch-sized viewports (1000px and below, where the sidebar
+      form is already stacked).
+
+   3. Fields were ~37px tall, under the 44px comfortable-touch minimum,
+      so they now stand 48px with the label above them.
+
+   4. The card paid desktop padding on a 360px screen. Gutters tighten
+      from the card edge inward, keeping the width for the fields rather
+      than cutting into them.
+   ===================================================================== */
+
+/* 1 — nothing in the form may push the card past the screen edge */
+.quote-sec{grid-template-columns:repeat(12,minmax(0,1fr))}
+.sp-contact{grid-template-columns:repeat(2,minmax(0,1fr))}
+.f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.f-field{min-width:0}
+.f-field input,.f-field select,.f-field textarea{
+  width:100%;min-width:0;max-width:100%;
+}
+@media (max-width:1000px){
+  .sp-contact{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:960px){
+  .quote-sec{grid-template-columns:minmax(0,1fr)}
+  .f-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* The closed select is drawn by the browser from the longest option, so
+   a long choice could sit under the native arrow or overflow. Dropping
+   appearance gives the field a controlled chevron in the design system's
+   line weight and lets the text ellipsis instead of being clipped. The
+   native picker still opens on tap. */
+.f-field select{
+  -webkit-appearance:none;appearance:none;
+  padding-right:28px;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2313251A' stroke-opacity='.55' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 4px center;
+  background-size:12px 8px;
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+}
+/* The 7px control offset on .sp-contact was only ever applied to inputs
+   and textareas, so the email underline sat lower than the location
+   select on the same row. The flex gap already spaces label and control
+   evenly, so the extra offset is dropped. */
+.sp-contact .f-field input,.sp-contact .f-field textarea{margin-top:0}
+
+/* iOS draws its own rounded inner shadow and bezel on text inputs;
+   the underline fields are custom, so opt out of the native chrome. */
+.f-field input,.f-field textarea{-webkit-appearance:none;appearance:none}
+
+/* The homepage lead bar carries the same long interest list, so its
+   1fr tracks get the same protection. */
+.quick-quote form{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+.quick-quote .qq-field{min-width:0}
+.quick-quote .qq-field input,.quick-quote .qq-field select{width:100%;min-width:0;max-width:100%}
+@media (max-width:1080px){.quick-quote form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.quick-quote form{grid-template-columns:minmax(0,1fr)}}
+
+/* 2 + 3 — touch-sized fields: 16px (no iOS zoom), 48px tall */
+@media (max-width:1000px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .f-field input,.f-field select,.f-field textarea{font-size:16px}
+  .f-field input,.f-field select{padding-block:12px;min-height:48px}
+  .f-field textarea{min-height:92px;line-height:1.5}
+  .sp-form input,.sp-form select,.sp-form textarea{font-size:16px;min-width:0;max-width:100%}
+  .sp-form input,.sp-form select{min-height:48px}
+  .sp-form textarea{min-height:92px}
+  .quick-quote .qq-field input,.quick-quote .qq-field select{font-size:16px}
+}
+
+/* 4 — phone gutters: tighten the card so the fields keep the width */
+@media (max-width:600px){
+  .form-card{padding:22px 18px 24px;border-radius:12px}
+  .form-card h3{margin-bottom:18px}
+  .f-grid{gap:16px}
+  .form-card .pill{margin-top:22px;min-height:48px}
+  .form-success{padding:32px 0}
+  .form-success p{font-size:13.5px}
+  .sp-form{padding:24px 18px;border-radius:12px}
+  .sp-form h2{font-size:25px;margin:10px 0 8px}
+  .sp-form form{gap:12px;margin:18px 0}
+  .sp-form input,.sp-form select,.sp-form textarea{padding:13px;border-radius:6px}
+  .quick-quote{padding:22px 16px 24px;border-radius:18px;margin:-28px 4vw 0}
+  .quick-quote h3{margin-bottom:16px}
+  .quick-quote .qq-field input,.quick-quote .qq-field select{padding:14px 12px}
+  .service-page .sp-contact{padding-block:80px}
+  .service-page .sp-contact>div:first-child h2{font-size:2.35rem}
+}
+@media (max-width:380px){
+  .form-card{padding:18px 14px 20px}
+  .f-field input,.f-field select,.f-field textarea{font-size:16px}
+  .sp-form{padding:20px 14px}
+}
